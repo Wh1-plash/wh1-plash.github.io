@@ -6,6 +6,13 @@
   <description>网络安全技术笔记与个人随笔</description>
   <language>zh-CN</language>
   <atom:link href="https://wh1-plash.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-
+  <item>
+    <title>The Origin.</title>
+    <link>https://wh1-plash.github.io/articles/origin.html</link>
+    <guid>https://wh1-plash.github.io/articles/origin.html</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    <category>个人随笔</category>
+    <description>2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。</description>
+  </item>
 </channel>
 </rss>

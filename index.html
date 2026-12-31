@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Wh1-plash 的个人博客，记录网络攻防、电子取证、AI 安全与生活随笔。">
+  <meta name="description" content="wh1pl@sh 的个人博客，记录网络攻防、电子取证、AI 安全与生活随笔。">
+
   <title>wh1pl@sh-blog</title>
   <link rel="canonical" href="https://wh1-plash.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c15'/%3E%3Cpath fill='%2367f4dd' d='M4 16h9l6 24 11-24h8l5 24 11-24h9L46 50h-9l-5-21-10 21h-9Z'/%3E%3C/svg%3E">
@@ -231,6 +232,18 @@ input::placeholder { color:var(--muted) }
   .foot div { gap:12px }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+.feature { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) min(32%,320px); gap:6%; padding-top:24px }
+.feature .thumb { display:block; width:100%; height:clamp(132px,11.2vw,172px); object-fit:cover; object-position:50% 29%; border-radius:8px }
+.feature h3 { font:600 clamp(32px,3.2vw,48px)/1.2 Georgia,"Times New Roman",serif; letter-spacing:-.022em }
+.feature p { max-width:42em; font-size:16px }
+@media(max-width:760px) {
+  .feature { grid-template-columns:1fr; gap:18px; padding-top:20px }
+  .feature .thumb { grid-row:1; height:clamp(132px,39vw,240px) }
+  .feature p { font-size:15px }
+  .feature h3 { margin-top:8px }
+}
+
 </style>
 </head>
 <body>
@@ -294,18 +307,14 @@ input::placeholder { color:var(--muted) }
           <h2 id="latestTitle"><span class="slash" aria-hidden="true">//</span> 最新文章</h2>
           <a class="more" href="#archive">全部文章<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <div class="empty">
-  <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-linejoin="round">
-      <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
-      <path d="M75 15v11h11M59 35h19M59 41h19M59 47h11" stroke-width="1.25"/>
-      <path opacity=".38" d="M44 21v45h35M95 14v6m-3-3h6M28 40h8m-4-4v8m71 7h6m-3-3v6"/>
-      <path stroke-dasharray="1 5" opacity=".55" d="M5 26h34m52 12h38M13 56h22"/>
-    </g>
-  </svg>
-  <p>暂无文章</p>
-</div>
-
+        <div class="recent-list"><article class="recent feature">
+  <div class="recent-copy">
+    <div class="post-info"><span>个人随笔</span><time datetime="2026-12-31">2026-12-31</time></div>
+    <h3><a href="articles/origin.html">The Origin.</a></h3>
+    <p>2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。</p>
+  </div>
+  <img class="thumb" src="images/origin-sea.jpg" alt="" width="1279" height="1706">
+</article></div>
       </section>
     </div>
     <section class="view" id="about" aria-labelledby="aboutTitle" hidden>
@@ -354,8 +363,8 @@ input::placeholder { color:var(--muted) }
         <a href="#tech" data-kind="tech">技术笔记</a>
         <a href="#essays" data-kind="essays">个人随笔</a>
       </div>
-
-      <div class="empty">
+      <section class="archive-year"><h2>2026</h2><a class="archive-link" data-section="essays" href="articles/origin.html"><time datetime="2026-12-31">12-31</time><span>The Origin.</span></a></section>
+      <div class="empty" hidden>
   <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
     <g stroke="currentColor" stroke-linejoin="round">
       <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
@@ -371,21 +380,14 @@ input::placeholder { color:var(--muted) }
     </section>
     <section id="tags" class="wrap view sub" hidden>
       <h1><span class="slash" aria-hidden="true">//</span> 标签</h1>
-      <div class="tags"></div>
-      <div id="filtered"><div class="empty">
-  <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-linejoin="round">
-      <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
-      <path d="M75 15v11h11M59 35h19M59 41h19M59 47h11" stroke-width="1.25"/>
-      <path opacity=".38" d="M44 21v45h35M95 14v6m-3-3h6M28 40h8m-4-4v8m71 7h6m-3-3v6"/>
-      <path stroke-dasharray="1 5" opacity=".55" d="M5 26h34m52 12h38M13 56h22"/>
-    </g>
-  </svg>
-  <p>暂无文章</p>
-  <a href="#home">← 返回首页</a>
-</div>
-</div>
+      <div class="tags"><a data-tag="" href="#tags/">全部</a><a data-tag="年终总结" href="#tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93">年终总结</a></div>
+      <div id="filtered"><article class="entry essays">
+  <div class="byline"><time datetime="2026-12-31">2026-12-31</time><a href="#essays">个人随笔</a></div>
+  <div><h3><a href="articles/origin.html">The Origin.</a></h3>
+  <p>2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。</p><a class="tag" href="#tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93"># 年终总结</a></div>
+</article></div>
     </section>
+
   </main>
   <footer>
     <div class="wrap foot">
@@ -409,7 +411,7 @@ input::placeholder { color:var(--muted) }
     </div>
     <div class="results" aria-live="polite"></div>
   </dialog>
-  <script type="application/json" id="catalog">[]</script>
+  <script type="application/json" id="catalog">[{"title":"The Origin.","summary":"2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。","section":"个人随笔","kind":"essays","tags":["年终总结"],"date":"2026-12-31","url":"articles/origin.html"}]</script>
   <script>(() => {
   const one = s => document.querySelector(s);
   const many = s => [...document.querySelectorAll(s)];
@@ -442,60 +444,63 @@ input::placeholder { color:var(--muted) }
     document.dispatchEvent(new Event('palettechange'));
   };
 
-  const tide = one('.tide g');
-  for (let i=0;i<24;i++) {
-    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
-    line.setAttribute('d',`M0 ${90+i*2} C180 ${-150+i*9} 295 ${270-i*6} 510 ${104-i*2}
-      S800 ${14+i*7} 940 ${68+i*2} S1140 ${30+i*7} 1200 ${75+i*2}`);
-    tide.append(line);
-  }
-  const labels = {home:'首页',about:'关于我',archive:'文章归档',tags:'标签',tech:'技术笔记',essays:'个人随笔'};
-  function render(animate=false) {
-    const hash = location.hash.slice(1);
-    const route = hash.split('/')[0];
-    const page = Object.hasOwn(labels,route) ? route : 'home';
-    const category = page==='tech' || page==='essays';
-    const view = category ? 'archive' : page;
-    document.title = page === 'home' ? title : labels[page]+' · '+title;
-    for (const el of many('.view')) el.hidden = el.id !== view;
-    many('[data-view]').forEach(el => current(el,el.dataset.view === view));
-    if (view === 'archive') {
-      many('[data-kind]').forEach(el => current(el,el.dataset.kind === page));
-      let count = 0;
-      for (const el of many('.archive-link')) {
-        el.hidden = category && el.dataset.section !== page;
-        if (!el.hidden) count++;
+  const home = one('#home') ? '' : '../index.html';
+  if (!home) {
+    const tide = one('.tide g');
+    for (let i=0;i<24;i++) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d',`M0 ${90+i*2} C180 ${-150+i*9} 295 ${270-i*6} 510 ${104-i*2}
+        S800 ${14+i*7} 940 ${68+i*2} S1140 ${30+i*7} 1200 ${75+i*2}`);
+      tide.append(line);
+    }
+    const labels = {home:'首页',about:'关于我',archive:'文章归档',tags:'标签',tech:'技术笔记',essays:'个人随笔'};
+    function render(animate=false) {
+      const hash = location.hash.slice(1);
+      const route = hash.split('/')[0];
+      const page = Object.hasOwn(labels,route) ? route : 'home';
+      const category = page==='tech' || page==='essays';
+      const view = category ? 'archive' : page;
+      document.title = page === 'home' ? title : labels[page]+' · '+title;
+      for (const el of many('.view')) el.hidden = el.id !== view;
+      many('[data-view]').forEach(el => current(el,el.dataset.view === view));
+      if (view === 'archive') {
+        many('[data-kind]').forEach(el => current(el,el.dataset.kind === page));
+        let count = 0;
+        for (const el of many('.archive-link')) {
+          el.hidden = category && el.dataset.section !== page;
+          if (!el.hidden) count++;
+        }
+        for (const group of many('.archive-year')) group.hidden = !group.querySelector('a:not([hidden])');
+        one('#archive .empty').hidden = count > 0;
       }
-      for (const group of many('.archive-year')) group.hidden = !group.querySelector('a:not([hidden])');
-      one('#archive .empty').hidden = count > 0;
+      if (view === 'tags') {
+        let tag = '';
+        try { tag = decodeURIComponent(hash.slice(5)); } catch {}
+        if (!posts.some(p => p.tags.includes(tag))) tag = '';
+        many('[data-tag]').forEach(el => current(el,el.dataset.tag === tag));
+        many('#filtered .entry').forEach((el,i) => { el.hidden = !!tag && !posts[i].tags.includes(tag); });
+      }
+      const target = hash === 'latest' || hash === 'writing' ? one('#writing') : one('main');
+      const behavior = motion.matches || !animate || view !== 'home' ? 'instant' : 'smooth';
+      if (target === one('main')) window.scrollTo({top:0,behavior});
+      else target.scrollIntoView({block:'start',behavior});
+      if (animate || hash) target.focus({preventScroll:true});
     }
-    if (view === 'tags') {
-      let tag = '';
-      try { tag = decodeURIComponent(hash.slice(5)); } catch {}
-      if (!posts.some(p => p.tags.includes(tag))) tag = '';
-      many('[data-tag]').forEach(el => current(el,el.dataset.tag === tag));
-      many('#filtered .entry').forEach((el,i) => { el.hidden = !!tag && !posts[i].tags.includes(tag); });
-    }
-    const target = hash === 'latest' || hash === 'writing' ? one('#writing') : one('main');
-    const behavior = motion.matches || !animate || view !== 'home' ? 'instant' : 'smooth';
-    if (target === one('main')) window.scrollTo({top:0,behavior});
-    else target.scrollIntoView({block:'start',behavior});
-    if (animate || hash) target.focus({preventScroll:true});
+    document.addEventListener('click',e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (finder.open) finder.close();
+      setMenu(false);
+      if (a.hash !== location.hash) history.pushState(null,'',a.hash);
+      render(true);
+    });
+    window.addEventListener('hashchange',() => render());
+    render();
   }
-  document.addEventListener('click',e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (finder.open) finder.close();
-    setMenu(false);
-    if (a.hash !== location.hash) history.pushState(null,'',a.hash);
-    render(true);
-  });
-  window.addEventListener('hashchange',() => render());
-  render();
 
   const indexed = [
-    {title:'关于我',url:'#about',section:'Wh1-plash',text:one('.profile').textContent+' whoami AI安全 网络攻防 电子取证'},
+    {title:'关于我',url:'#about',section:'Wh1-plash',text:(one('.profile')?.textContent || '网络安全 电子数据取证 wh1pl@sh')+' whoami AI安全 网络攻防 电子取证'},
     ...posts.map(p => ({...p,text:p.summary+' '+p.tags.join(' ')})),
     {title:'最新文章',url:'#latest',section:'首页',text:'最近文章'},
     {title:'文章归档',url:'#archive',section:'栏目',text:'全部文章'},
@@ -511,7 +516,7 @@ input::placeholder { color:var(--muted) }
       if (!words.every(word => text.includes(word))) continue;
       const row = document.createElement('a'), small = document.createElement('small');
       row.className = 'result';
-      row.href = item.url;
+      row.href = item.url.startsWith('#') ? home+item.url : item.url;
       row.textContent = item.title;
       small.textContent = item.section;
       row.append(small);

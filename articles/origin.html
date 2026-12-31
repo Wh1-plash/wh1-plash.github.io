@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Origin.">
+  <meta property="og:description" content="2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。">
+  <meta property="og:url" content="https://wh1-plash.github.io/articles/origin.html">
+  <meta property="og:image" content="https://wh1-plash.github.io/images/origin-sea.jpg">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="author" content="wh1pl@sh">
+  <title>The Origin. · wh1pl@sh-blog</title>
+  <link rel="canonical" href="https://wh1-plash.github.io/articles/origin.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c15'/%3E%3Cpath fill='%2367f4dd' d='M4 16h9l6 24 11-24h8l5 24 11-24h9L46 50h-9l-5-21-10 21h-9Z'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="wh1pl@sh-blog" href="../feed.xml">
+  <script>
+    try { if (localStorage.getItem('wh1-blog-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
+  <style>:root {
+  color-scheme:dark;
+  --bg:#070e18; --fg:#f4f8fc; --copy:#b1c0d0; --muted:#8ca0b5; --rule:#1c2a3b;
+  --accent:#62f4db; --shade:#238f92; --button:#62efd8; --ink:#042523;
+  --surface:#0c1624; --glass:#0e213484; --hover:#5af3df0d; --stroke:#7798ad57;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --bar:76px;
+}
+[data-theme=light] {
+  color-scheme:light;
+  --bg:#f9fcfe; --fg:#0c1d2d; --copy:#3a5366; --muted:#4b6275; --rule:#dce5ed;
+  --accent:#007b73; --shade:#67cebf; --button:#007b73; --ink:white;
+  --surface:white; --glass:#fcffff94; --hover:#19888b0d; --stroke:#28547747;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,ul { margin:0 }
+body {
+  color:var(--fg); background:var(--bg); font:16px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; min-height:100svh;
+}
+::selection { background:var(--button); color:var(--ink) }
+a { color:inherit; text-decoration:none }
+button,input { font:inherit; background:transparent; color:inherit; border:0; padding:0 }
+button { cursor:pointer; display:inline-grid; place-items:center; width:40px; height:40px; border-radius:8px }
+a,button { touch-action:manipulation; transition:color .17s,background-color .17s,border-color .17s }
+button:hover { color:var(--accent); background:var(--hover) }
+a:hover { color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+[hidden] { display:none!important }
+#menu,.moon,[data-theme=light] .sun,.play,.stopped .pause { display:none }
+[data-theme=light] .moon,.stopped .play { display:block }
+.icon,.focus svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.wrap { width:min(84%,1152px); margin-inline:auto }
+.skip { position:fixed; left:12px; top:12px; transform:translateY(-180%); padding:8px 16px; background:var(--bg); z-index:10 }
+.skip:focus { transform:none }
+header { position:sticky; top:0; z-index:5; background:var(--bg); box-shadow:0 1px 0 var(--rule) }
+.bar,.brand,.tools,nav,.links,.links a,.foot,.foot div,.foot a,.searchbar,.result,.sections,.tags,.byline { display:flex; align-items:center }
+.bar { height:var(--bar) }
+.brand { gap:12px; font-size:21px; letter-spacing:-.65px; font-weight:700; line-height:1.2 }
+.brand .suffix { font-weight:450; color:var(--copy) }
+nav { margin-left:auto; gap:clamp(24px,3vw,46px); height:100% }
+nav a { color:var(--copy); font-size:15px; font-weight:500; position:relative; padding:10px 1px }
+nav a[aria-current],.sections a[aria-current] { color:var(--accent) }
+nav a[aria-current]:after { content:""; position:absolute; height:2px; background:currentColor; left:20%; right:20%; bottom:3px; border-radius:3px }
+.tools { color:var(--copy); margin:0 -8px 0 40px; gap:11px }
+.sep { display:block; width:1px; height:18px; background:var(--rule) }
+#search { display:flex; align-items:center; justify-content:center; gap:9px; width:66px }
+kbd { font:13px/19px var(--mono); border-radius:4px; border:1px solid var(--stroke); width:19px; color:var(--muted) }
+main { flex:1 }
+main:focus,.profile:focus,.latest:focus { outline:none }
+.view,.profile,.latest,main { scroll-margin-top:var(--bar) }
+.hero { position:relative; isolation:isolate; background:linear-gradient(115deg,var(--bg),var(--surface)); border-bottom:1px solid var(--rule) }
+#horizon { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; z-index:-1 }
+.hero-inner { position:relative; min-height:clamp(438px,35.5vw,558px); display:flex; align-items:center }
+.intro { padding-block:55px 60px }
+#terminal { display:flex; align-items:center; width:fit-content; height:25px; color:var(--accent); font:500 17px/1.4 var(--mono); white-space:pre; text-align:left; gap:10px }
+#terminal:hover { background:none }
+.prompt { font-size:.92em }
+#command { position:relative }
+#command:after { content:""; position:absolute; width:2px; height:1em; left:calc(100% + 2px); top:.2em; background:currentColor }
+#answer { font-size:.92em; color:var(--copy); opacity:.86 }
+#answer:before { content:"→"; color:var(--muted); padding:0 .7em 0 .25em }
+#terminal:has(#answer:not(:empty)) #command:after,#answer:empty { display:none }
+#terminal:hover #answer { opacity:1 }
+h1 { letter-spacing:-.035em; line-height:1.15 }
+#my-name { font:700 clamp(59px,7.15vw,108px)/1.1 "Segoe UI",Arial,sans-serif; letter-spacing:-.054em; margin:13px 0 20px -.04em }
+.cursor { display:inline-block; height:.078em; width:.47em; margin-left:.1em; background:var(--accent); vertical-align:baseline }
+.intro p { font-size:clamp(18px,1.45vw,23px); letter-spacing:.045em; color:var(--copy) }
+.links { gap:16px; margin-top:35px }
+.links a { gap:11px; border-radius:8px; justify-content:center; height:47px; font-size:15px; font-weight:600; padding:0 23px }
+.profile-link { background:var(--button); color:var(--ink) }
+.profile-link:hover { color:var(--ink); filter:brightness(1.09) }
+.profile-link svg { transition:transform .2s; width:18px }
+.profile-link:hover svg,.more:hover svg { transform:translateX(3px) }
+.git { border:1px solid var(--stroke); background:var(--glass); backdrop-filter:blur(5px) }
+.git:hover,#motion:hover { border-color:var(--accent) }
+.external { width:15px; height:15px }
+#motion { position:absolute; right:0; bottom:24px; height:34px; width:34px; border:1px solid var(--stroke); background:var(--glass); color:var(--copy); border-radius:50% }
+#motion svg { width:17px; height:17px; stroke-width:2.4 }
+#motion:hover { color:var(--accent) }
+#about { padding-top:clamp(64px,9vh,120px) }
+.tide { width:100%; height:clamp(112px,17vh,206px); display:block; color:var(--accent); margin-block:clamp(48px,9vh,144px) 38px; opacity:.76 }
+.profile { display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(64px,10vw,145px); align-items:center }
+.bio h1 { font-size:36px; letter-spacing:-.02em; display:flex; align-items:center; line-height:1.35; gap:13px; margin-bottom:22px }
+.slash { color:var(--accent); font:600 .84em/1 var(--mono); letter-spacing:-.1em }
+.bio p { color:var(--copy); line-height:1.98; font-size:17px; text-wrap:pretty }
+.bio p+p { margin-top:9px }
+.about-links,.about-links a,.latest-heading,.more,.post-info { display:flex; align-items:center }
+.about-links { gap:26px; margin-top:24px }
+.about-links a { gap:7px; color:var(--accent); font:15px/2 var(--mono) }
+.about-links a:hover { color:var(--fg) }
+.about-links svg { width:16px; height:16px }
+.focus { list-style:none; padding:0 }
+.focus li { display:flex; align-items:center; gap:18px; padding-block:19px }
+.focus li+li { border-top:1px solid var(--rule) }
+.focus svg { width:29px; height:29px; color:var(--accent); stroke-width:1.65 }
+.focus .topic { font-size:16px; white-space:nowrap; font-weight:550 }
+.focus [lang] { margin-left:auto; font:14px/1.5 var(--mono); color:var(--muted) }
+footer { margin-top:auto }
+.foot { justify-content:space-between; padding-block:25px; border-top:1px solid var(--rule); color:var(--muted); font:13px/1.5 var(--mono) }
+.foot div { gap:24px }
+.foot a { gap:6px; height:36px }
+.sub { max-width:890px; padding-block:70px }
+.latest { padding-block:clamp(38px,3.7vw,58px) 55px }
+.latest-heading { justify-content:space-between; gap:12px; margin-bottom:31px }
+.latest-heading h2 { font-size:27px; letter-spacing:-.02em; line-height:1.4 }
+.more { gap:9px; color:var(--copy); font-size:15px; padding:6px 0 }
+.more svg { width:18px; height:18px; transition:transform .2s; color:var(--accent) }
+.recent-list { display:grid; gap:clamp(24px,3.25vw,52px) }
+.recent { position:relative; min-width:0; padding-block:20px 9px; border-top:1px solid var(--rule); overflow-wrap:anywhere }
+.recent:has(a:hover),.recent:focus-within { border-color:var(--accent) }
+.recent:only-child { grid-column:1/-1 }
+.recent h3 { font-size:clamp(20px,1.54vw,24px); line-height:1.45; margin:12px 0 9px; letter-spacing:-.018em }
+.recent a::after { content:""; position:absolute; inset:0 }
+.recent p { color:var(--copy); line-height:1.85; font-size:15px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+.post-info { gap:14px; font-size:13px; color:var(--accent) }
+.post-info time { color:var(--muted); font:13px/1.45 var(--mono) }
+.latest .empty { padding:16px 0 8px; display:flex; flex-direction:column; align-items:center; gap:10px }
+.latest .empty svg { color:var(--accent); opacity:.78; width:112px; height:auto }
+.latest .empty p { margin:0; font-size:15px }
+.archive-link,.entry,.result,.tags { overflow-wrap:anywhere }
+.archive-link time { flex-shrink:0 }
+.sub h1 { font-size:36px; margin-bottom:40px }
+.sub h2 { margin-block:35px 10px; color:var(--muted); font:19px/1.5 var(--mono) }
+.archive-link,.entry { display:flex; gap:25px; border-bottom:1px solid var(--rule); padding-block:18px }
+.archive-link time,.byline { font:14px/1.8 var(--mono); color:var(--muted) }
+.sections,.tags { gap:24px; flex-wrap:wrap; margin-bottom:22px; font-weight:550 }
+.tags { gap:8px }
+.tags a { border:1px solid var(--stroke); border-radius:7px; padding:5px 13px }
+.tags [aria-current] { color:var(--ink); background:var(--button) }
+.entry { gap:36px; padding-block:30px }
+.byline { align-items:flex-start; flex-direction:column; flex-shrink:0 }
+.entry h3 { font-size:23px; line-height:1.4 }
+.entry p { line-height:1.85; color:var(--copy); margin:8px 0 }
+.tag { color:var(--accent); margin-right:12px; font-size:14px }
+.empty { color:var(--muted); text-align:center; padding:80px 0 }
+.empty p { margin:10px 0 20px }
+.empty a { display:inline-block; color:var(--accent); font-size:14px; padding:5px 12px }
+dialog { width:min(590px,92%); max-width:none; max-height:78svh; background:var(--surface); color:var(--fg); padding:0; margin:14svh auto auto;
+  border-radius:15px; border:1px solid var(--stroke); box-shadow:0 32px 120px #0004 }
+dialog::backdrop { background:#00091896; backdrop-filter:blur(6px) }
+body:has(dialog[open]) { overflow:hidden }
+.searchbar { padding:12px 15px 12px 22px; gap:15px; color:var(--muted); border-bottom:1px solid var(--rule) }
+input { flex:1; min-width:0; outline:none!important; color:var(--fg) }
+input::placeholder { color:var(--muted) }
+.results { max-height:54svh; overflow-y:auto; padding:10px }
+.result { justify-content:space-between; border-radius:8px; padding:13px; gap:10px }
+.result:hover,.result:focus-visible { background:var(--hover) }
+.result small,.results p { color:var(--muted) }
+.result small { white-space:nowrap }
+.results p { text-align:center; padding:32px 0 }
+@media(min-width:761px) {
+  .recent-list { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .recent-list:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:1000px) {
+  .wrap { width:88% }
+  .tools { margin-left:24px; gap:7px }
+  .profile { gap:50px; grid-template-columns:1.15fr 1fr }
+  .focus [lang] { font-size:12px }
+  .focus li { gap:12px }
+  .hero-inner { min-height:444px }
+}
+@media(max-width:760px) {
+  :root { --bar:65px }
+  .brand { gap:8px; font-size:18px }
+  .brand svg { width:32px }
+  .tools { margin-left:auto; gap:2px }
+  kbd,.sep { display:none }
+  #search { width:40px }
+  #menu { display:grid }
+  nav { display:none; position:absolute; inset:var(--bar) 0 auto; height:auto; border-block:1px solid var(--rule); background:var(--bg); padding:10px 0 18px; box-shadow:0 32px 42px #0002 }
+  nav.open { display:grid; grid-template-columns:1fr 1fr; gap:0 }
+  nav a { padding:14px; text-align:center }
+  nav a[aria-current]:after { display:none }
+  .hero-inner { min-height:clamp(570px,111vw,700px); align-items:flex-start }
+  .intro { padding-block:clamp(44px,9vw,65px) 0 }
+  #terminal { font-size:clamp(13px,3.85vw,16px); gap:7px }
+  #my-name { font-size:clamp(51px,13.8vw,82px); margin-block:11px 13px }
+  .intro p { font-size:clamp(16px,3.9vw,19px) }
+  .links { margin-top:24px; gap:12px }
+  .links a { height:44px; padding-inline:18px; gap:8px }
+  #motion { bottom:18px }
+  #about { padding-top:46px }
+  .profile { grid-template-columns:1fr; gap:24px }
+  .tide { margin-block:32px 28px; height:88px }
+  .bio h1 { font-size:30px; margin-bottom:17px }
+  .bio p { font-size:15.5px; line-height:1.9 }
+  .focus li { gap:15px; padding-block:17px }
+  .focus [lang] { font-size:13px }
+  .foot { padding-block:18px; font-size:12px }
+  .foot div { gap:16px }
+  .sub { padding-block:42px }
+  .latest { padding-block:34px 40px }
+  .latest-heading { margin-bottom:18px }
+  .latest-heading h2 { font-size:23px }
+  .more { font-size:14px; gap:6px }
+  .recent-list { grid-template-columns:1fr; gap:16px }
+  .recent { padding-top:17px }
+  .recent h3 { margin:8px 0 6px }
+  .latest .empty { padding-block:4px; gap:6px }
+  .sub h1 { font-size:30px }
+  .entry { flex-direction:column; gap:6px }
+  .byline { flex-direction:row; gap:12px }
+  .searchbar { gap:10px; padding-inline:14px 9px }
+}
+@media(max-width:360px) {
+  .brand { font-size:16px }
+  .brand svg { width:28px }
+  .tools button,#search { width:36px }
+  #my-name { font-size:14.2vw }
+  .intro p { letter-spacing:.01em }
+  .links a { padding-inline:13px; font-size:14px }
+  .focus .topic { font-size:14px }
+  .focus [lang] { font-size:11px }
+  .focus li { gap:10px }
+  .foot div { gap:12px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+
+.feature { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) min(32%,320px); gap:6%; padding-top:24px }
+.feature .thumb { display:block; width:100%; height:clamp(132px,11.2vw,172px); object-fit:cover; object-position:50% 29%; border-radius:8px }
+.feature h3 { font:600 clamp(32px,3.2vw,48px)/1.2 Georgia,"Times New Roman",serif; letter-spacing:-.022em }
+.feature p { max-width:42em; font-size:16px }
+@media(max-width:760px) {
+  .feature { grid-template-columns:1fr; gap:18px; padding-top:20px }
+  .feature .thumb { grid-row:1; height:clamp(132px,39vw,240px) }
+  .feature p { font-size:15px }
+  .feature h3 { margin-top:8px }
+}
+
+.annual {
+  --warm:#ffb06b; --paper:#d2dbe4;
+  --serif:"Iowan Old Style","Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","Microsoft YaHei","SimSun",serif;
+}
+[data-theme=light] .annual { --warm:#a34a15; --paper:#233644 }
+.track { position:fixed; top:var(--bar); left:0; right:0; height:2px; z-index:6; pointer-events:none }
+.track div { background:var(--warm); height:100%; transform:scaleX(0); transform-origin:left }
+.cover { position:relative; isolation:isolate; border-bottom:1px solid var(--rule); background:var(--bg) }
+.skyline { position:absolute; inset:0 0 0 auto; width:70%; height:100%; object-fit:cover; object-position:50% 23%; z-index:-2 }
+.cover::before { content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(95deg,var(--bg) 0 30%,#070e18ed 36%,#070e18a6 46%,#070e1800 68%),
+             linear-gradient(0deg,#070e18b8,#070e1800 38%);
+}
+[data-theme=light] .cover::before { background:linear-gradient(95deg,var(--bg) 0 30%,#f9fcfefa 34%,#f9fcfea1 48%,#f9fcfe00 66%) }
+.cover-inner { min-height:clamp(304px,25vw,401px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:44px 0 }
+.kicker,.credits,.end-links,.sizing,.jump,.up,.viewer-bar { display:flex; align-items:center }
+.kicker { gap:14px; color:var(--accent); font-size:14px; font-weight:550; letter-spacing:.08em }
+.kicker span { height:1px; width:29px; background:currentColor; opacity:.6 }
+.kicker a:hover,.end-links a:hover { color:var(--fg) }
+#story-title { font:normal clamp(72px,7.45vw,114px)/1.08 Georgia,"Times New Roman",serif; letter-spacing:-.042em; margin:14px 0 25px -.04em }
+#story-title span { color:var(--warm) }
+.credits { font:14px/1.75 var(--mono); color:var(--copy); gap:16px; white-space:nowrap }
+.credits a { color:var(--fg) }
+.credits a:hover { color:var(--accent) }
+.credits time { display:flex; align-items:center; gap:16px }
+.credits time:before,.credits time:after { content:""; width:3px; height:3px; border-radius:50%; background:var(--muted) }
+.reading { max-width:1056px; display:grid; align-items:start; grid-template-columns:minmax(0,732px) minmax(206px,1fr); gap:clamp(50px,7.4vw,106px); padding-block:62px 75px }
+.story { min-width:0; grid-area:1/1 }
+.guide { grid-area:1/2; min-width:0; position:sticky; top:calc(var(--bar) + 48px) }
+.guide h2 { font-size:15px; font-weight:550; letter-spacing:.12em; margin-bottom:18px }
+.jump { display:none; width:auto; gap:7px }
+.chapters { display:flex; flex-direction:column; border-left:1px solid var(--rule) }
+.chapters a { padding:8px 0 8px 17px; margin-left:-1px; border-left:2px solid transparent; font-size:14px; line-height:1.65; display:flex; gap:12px; color:var(--muted) }
+.chapters a>span[aria-hidden] { flex:none; font:13px/1.8 var(--mono); color:var(--muted) }
+.chapters a:hover { color:var(--fg) }
+.chapters a[aria-current] { color:var(--fg); border-color:var(--warm) }
+.chapters a[aria-current]>span[aria-hidden] { color:var(--warm) }
+.sizing { gap:6px; margin-top:25px; padding-top:10px; border-top:1px solid var(--rule) }
+.sizing button,.up { font:15px/1 var(--mono); color:var(--copy); border-radius:6px }
+.sizing button:disabled { opacity:.4; cursor:default }
+.sizing button:enabled:hover,.up:hover,.jump:hover { background:var(--hover); color:var(--accent) }
+.up { width:40px; height:40px; justify-content:center; margin-left:auto }
+.up svg,.jump svg { width:18px; height:18px }
+.origin-prose { font-family:var(--serif); font-size:calc(18px + var(--adjust,0px)); color:var(--paper); letter-spacing:.018em; line-height:2.02; overflow-wrap:anywhere; text-align:justify; line-break:strict }
+.origin-prose p { margin:1.16em 0; text-wrap:pretty }
+.origin-prose p:has(a) { text-align:left }
+.origin-prose p a { white-space:nowrap }
+.chap-name { min-width:0 }
+.chap-name span { display:inline-block; max-width:100% }
+.origin-prose>p:first-child { margin-top:0; color:var(--fg) }
+.origin-prose h2 {
+  margin:2.25em 0 .9em; display:flex; align-items:baseline; gap:.55em; color:var(--fg); text-align:left;
+  font:650 1.53em/1.42 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:-.028em; scroll-margin-top:calc(var(--bar) + 36px); text-wrap:balance;
+}
+.origin-prose h2:focus { outline:none }
+.origin-prose h2>span[aria-hidden] { flex:none; white-space:nowrap; font:normal .54em/1 var(--mono); color:var(--warm); letter-spacing:.04em; transform:translateY(-.14em) }
+.origin-prose blockquote { margin:1.6em 0; padding:0 0 0 1.1em; border-left:2px solid var(--warm); color:var(--fg); text-align:left }
+.origin-prose blockquote p { margin:0 }
+.origin-prose blockquote:has(+ h2) { font-size:1.16em; padding:1em 0; text-align:center; border:0; color:var(--warm) }
+.origin-prose code { color:var(--warm); font:italic 1.16em/1.6 Georgia,"Times New Roman",serif; margin-inline:.1em }
+.origin-prose p a { color:var(--accent); text-decoration:underline; text-decoration-color:var(--stroke); text-underline-offset:.27em; font-family:Georgia,"Times New Roman",serif }
+.origin-prose>p:last-child { margin:2em auto 0; text-align:center; text-wrap:balance; font-size:1.09em; color:var(--fg) }
+.origin-prose>p:last-child span { display:inline-block }
+.origin-prose figure { margin:2em auto; max-width:100% }
+.origin-prose .capture { width:355px; margin:1.3em auto 1.6em }
+.origin-prose .sunset { width:clamp(420px,54vh,590px); max-width:100% }
+.picture { display:block; position:relative; cursor:zoom-in; border-radius:8px; overflow:hidden }
+.picture img { display:block; width:100%; height:auto }
+.picture::after { content:""; position:absolute; inset:0; border:1px solid #ffffff20; border-radius:inherit }
+.signoff { display:flex; align-items:center; justify-content:center; gap:18px; color:var(--warm); margin-block:38px 62px }
+.signoff span { width:64px; height:1px; background:currentColor; opacity:.28 }
+.end-links { justify-content:space-between; padding-top:24px; border-top:1px solid var(--rule); color:var(--accent); font-size:15px }
+#picture-view { margin:auto; border:0; border-radius:0; background:transparent; box-shadow:none; width:100%; height:100%; max-height:none; overflow:hidden }
+#picture-view::backdrop { background:#010509f2 }
+.viewer-bar { color:white; height:56px; justify-content:flex-end; padding-inline:18px; gap:14px; font-size:14px }
+#actual { padding:0 8px; width:auto }
+.viewer-area { display:flex; overflow:auto; height:calc(100% - 56px); overscroll-behavior:contain; scrollbar-width:thin }
+.viewer-area img { max-width:96%; max-height:96%; width:auto; height:auto; object-fit:contain; margin:auto; cursor:zoom-in; flex-shrink:0 }
+.viewer-area.full img { max-width:none; max-height:none; cursor:zoom-out; width:var(--zoom-width) }
+@media(max-width:1060px) {
+  .reading { max-width:710px; display:flex; flex-direction:column; gap:34px; padding:0 0 56px }
+  .story,.guide { width:100% }
+  .guide { display:flex; align-items:center; justify-content:space-between; top:var(--bar); z-index:3; background:var(--bg); height:55px; border-bottom:1px solid var(--rule) }
+  .guide-head h2,.chapters { display:none }
+  .jump { display:flex; padding:0 6px; margin-left:-6px; font-size:15px }
+  .chapters.expanded { display:flex; position:absolute; inset:100% 0 auto; background:var(--surface); border:1px solid var(--rule); padding:12px; border-radius:0 0 12px 12px; box-shadow:0 14px 38px #0003; max-height:55svh; overflow:auto }
+  .chapters a { padding-block:10px }
+  .sizing { margin:0 -6px 0 0; padding:0; border:0 }
+  .origin-prose h2 { scroll-margin-top:calc(var(--bar) + 78px) }
+  .credits { font-size:13px; gap:10px }
+  .credits time { gap:10px }
+}
+@media(max-width:760px) {
+  .skyline { width:100%; object-position:50% 42% }
+  .cover::before,[data-theme=light] .cover::before { background:linear-gradient(0deg,#040b15 0%,#040b15be 40%,#040b1524 78%,transparent 100%) }
+  .cover-inner { min-height:clamp(310px,66vw,386px); padding:32px 0 28px; justify-content:flex-end }
+  #story-title { font-size:clamp(58px,15vw,84px); margin:9px 0 12px; color:white }
+  .credits,.credits a { color:#e2ebf0; font-size:12px }
+  #story-title span { color:#ffb06b }
+  .kicker { color:#9bffec; font-size:13px; gap:10px; text-shadow:0 1px 3px #000 }
+  .origin-prose { font-size:calc(17px + var(--adjust,0px)); line-height:1.98; letter-spacing:.01em }
+  .origin-prose h2 { font-size:1.36em; margin-top:2.1em; text-wrap:balance }
+  .reading { gap:27px }
+  .origin-prose p a { font-size:.93em }
+  .signoff { margin-block:30px 48px }
+}
+@media(max-width:360px) {
+  .credits,.credits time { gap:7px }
+  .credits,.credits a { font-size:11px }
+}
+@media print {
+  header,footer,.guide,.track,.skyline,.end-links,.cover:before { display:none!important }
+  .reading,.cover-inner { width:100%; display:block; min-height:0; padding:0 }
+  .annual { --paper:#151515; --fg:#111; --bg:#fff; --warm:#753419; --accent:#146158; --copy:#333 }
+  .origin-prose { font-size:11pt }
+  .origin-prose h2 { break-after:avoid }
+  .origin-prose figure { break-inside:avoid }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html#home" aria-label="wh1pl@sh-blog 首页">
+        <svg viewBox="0 0 54 36" width="39" height="28" fill="none" aria-hidden="true">
+          <path fill="var(--fg)" d="M0 3h8l5.6 20L23 3h8L16.5 33h-8z"/>
+          <path fill="var(--accent)" d="M23 3h8l5.25 20L46 3h8L39.5 33h-8z"/>
+          <path fill="var(--shade)" d="m23 3 3.5 12.4L22 24.5l-3.2-12.6z"/>
+        </svg>
+        <span>wh1pl@sh<span class="suffix">-blog</span></span>
+      </a>
+      <nav id="nav" aria-label="博客导航">
+        <a data-view="home" href="../index.html#home" >首页</a>
+        <a data-view="archive" href="../index.html#archive">归档</a>
+        <a data-view="tags" href="../index.html#tags">标签</a>
+        <a data-view="about" href="../index.html#about">关于</a>
+      </nav>
+      <div class="tools">
+        <button id="search" data-search title="搜索 (/)" aria-label="搜索" aria-keyshortcuts="/">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/></svg><kbd>/</kbd>
+        </button>
+        <span class="sep"></span>
+        <button id="light" title="切换主题" aria-label="切换到浅色"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+        <button id="menu" aria-label="切换导航" aria-controls="nav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="annual" aria-labelledby="story-title">
+      <div class="track" aria-hidden="true"><div></div></div>
+      <div class="cover">
+        <img class="skyline" src="../images/origin-sea.jpg" alt="" width="1279" height="1706" fetchpriority="high">
+        <div class="wrap cover-inner">
+          <div class="kicker"><a href="../index.html#essays">个人随笔</a><span></span><a href="../index.html#tags/年终总结">2026 年终总结</a></div>
+          <h1 id="story-title" lang="en">The Origin<span>.</span></h1>
+          <div class="credits"><a href="../index.html#about">wh1pl@sh</a><time datetime="2026-12-31">2026-12-31</time><span>约 10 分钟</span></div>
+        </div>
+      </div>
+      <div class="wrap reading">
+        <aside class="guide" aria-label="阅读工具">
+          <div class="guide-head">
+            <h2>目录</h2>
+            <button type="button" class="jump" aria-controls="chapters" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>
+              目录
+            </button>
+          </div>
+          <div class="chapters" id="chapters"><a href="#chapter-01"><span aria-hidden="true">01</span><span class="chap-name">没感觉说是</span></a>
+<a href="#chapter-02"><span aria-hidden="true">02</span><span class="chap-name">五分钟</span></a>
+<a href="#chapter-03"><span aria-hidden="true">03</span><span class="chap-name">去看看日落吧</span></a>
+<a href="#chapter-04"><span aria-hidden="true">04</span><span class="chap-name"><span>今年就让明年的我</span><span>两手空空地来吧</span></span></a>
+<a href="#chapter-05"><span aria-hidden="true">05</span><span class="chap-name">新的一年</span></a></div>
+          <div class="sizing">
+            <button id="shrink" type="button" aria-label="缩小字号" title="缩小字号">A−</button>
+            <button id="grow" type="button" aria-label="放大字号" title="放大字号">A+</button>
+            <a class="up" href="#main" aria-label="返回顶部" title="返回顶部">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 21V8m-6 6 6-6 6 6"/></svg>
+            </a>
+          </div>
+        </aside>
+        <div class="story">
+          <div class="origin-prose"><p>今天是2026年12月31日，最近实在匆忙，以至于到最后一天了我才抽空开始动笔写今年的年终总结。今年我没有给服务器和域名续费，博客挂到了Github Page，一方面是我想应该和过去说个再见，此外就是每年付费价格高昂。。。。。。</p>
+<h2 id="chapter-01" tabindex="-1"><span aria-hidden="true">01</span><span class="chap-name">没感觉说是</span></h2>
+<p>2026年的后半年，我参加了好几场比赛，从常见终端取证到车联网、物联网取证，从CTF到Pentest......各种赛制都玩过了。我发现了这些比赛有个共同点 —— 赛后总结很好写：</p>
+<p>别逗你GPT-6.3 Astra大人笑了🤡</p>
+<figure class="capture">
+        <a class="picture" href="../images/origin-astra.png" aria-label="放大图片，GPT-6.3 Astra 的 Persistent 模式">
+          <img src="../images/origin-astra.png" alt="GPT-6.3 Astra 的 Persistent 模式" width="355" height="227" loading="lazy" decoding="async">
+        </a>
+      </figure>
+<p>搞安全和取证这么些年，也算是见过世面，早就习惯了以各种舒服的姿势接受拷打，和以往不一样的是这次是动手的那位是我们自己请来的。<br>在某大型取证比赛中，借助GPT的力量，用时5分09秒我们就分析完了所有镜像并提交了答案，并且毫不意外地成功晋级线下赛。</p>
+<p>这本身是个可喜可贺的事情，但要是问我：“那你呢？这五分钟里，你干了些什么？”</p>
+<p>那我得想想了🤔<br>我以前也常跟人要五分钟。</p>
+<h2 id="chapter-02" tabindex="-1"><span aria-hidden="true">02</span><span class="chap-name">五分钟</span></h2>
+<blockquote>
+<p>“这题怎么样了？要不要我来看看？”<br>“给我五分钟看看。”</p>
+</blockquote>
+<p>打比赛是个很滑稽的事，对其他人的时间安排我们非得弄准到秒，轮到自己，早上九点许出去的五分钟，有时候得要等到晚上学校食堂开饭才能兑现。</p>
+<p>可我发誓，每次说这句话的时候，我都真心实意地觉得，快了，就快了。</p>
+<p>以前取证比赛我很喜欢看取证软件的进度条。它过了百分之九十，我就起身去接杯水，泡杯茶，回来放下杯子，两只手攀住桌沿，连人带椅子往前拽那么一小截，等它走到百分之百，就该轮到我开工了。</p>
+<blockquote>
+<p>“我到楼下了。” —— 题目：请问这条消息是几点几分几秒发送的？</p>
+</blockquote>
+<p>这有什么难的？消息检索里搜到这五个字，旁边正好有个时间戳，换算出来，凌晨3:17:02。</p>
+<p>“好痴情的兄弟，凌晨三点多还跑到人家楼下去。”<br>我一面这么想，一面顺手往上滚了两屏，nmd，凌晨3:17的头两秒钟里，这位兄弟跟人家说了七次早安，六次晚安，中间还过了个周末。</p>
+<p>看了一眼app登陆时间是3:16，收信人的账号刚在这部手机上登录。看来我撞见的是这部手机同步消息的那几秒，可消息列表里那么多长得差不多的数，究竟哪一个是这哥们说话的时间？</p>
+<p>这时候谁要是过来问我需要多久，我一定跟他说，给我5分钟试试。</p>
+<p>思路其实还好，先研究app本身的加密方式，再分析服务端源码，获取在数据库中存储的密文，最后结合上下文落库情况判断准确时间。受制于各种编程语言的不熟悉，模拟加密的脚本不知道删改了多少次，我这边天都快亮了，总算把那位素昧平生的兄弟从凌晨3:17的楼下，送回了头一天的黄昏，18:06:27。</p>
+<blockquote>
+<p>“他等的那个人，后来下楼了没有？”</p>
+</blockquote>
+<p>没有这道题，我也没有答案。</p>
+<p>以前做题，为了别人一辈子里的几秒钟，我很舍得搭上自己的一整个晚上。刚学安全的时候，我私下里一直觉得，这样的夜晚攒得多了，就可以拿去换一个下午。</p>
+<p>那天下午阳光很好，风把百叶窗吹得哗啦哗啦地响。有人抱着电脑来找我，拉过一把椅子坐到我身边。“哥，帮忙看个东西。”<br>我挽起袖子，扫一眼“有点意思。”</p>
+<p>别人花了好久都没弄明白的事情，我三下五除二就做完了。末了还很有风度地把电脑推回去，宽慰他两句:“你前面都做对了，就差那么一点儿。”</p>
+<p>你看，我辛辛苦苦练了这么多，图的也就是“随便”这两个字。</p>
+<p>这个十二月，我盼了很久的那个家伙终于来了，正如我想象的那样，干净利落，脾气也好，我想，浪花淘尽，往年几款还在卷取证软件适配性，凭眼力、耐性和一点灵光分出高下的年月，大概要结束了，终于要结束了。</p>
+<p>以前读书，读到“一个时代就此结束”，觉得这么有气魄的句子，理应该独占一页。</p>
+<p>真轮到自己，居然很想跟人家商量商量。</p>
+<blockquote>
+<p>“再给我五分钟，好吗？”</p>
+</blockquote>
+<h2 id="chapter-03" tabindex="-1"><span aria-hidden="true">03</span><span class="chap-name">去看看日落吧</span></h2>
+<p>我喜欢去海边看日落，去之前会特意查过日落的时间，沿途还要掏出手机来看好几遍。快到海边的那个路口，太阳从两幢楼的缝隙里露出来，那么大，那么红。一辆公交车慢吞吞地拐弯，十几扇车窗挨个儿把夕阳晃到我脸上，看着那轮太阳一点一点地往下沉，忍不住嘀咕了一句“你倒是等等我啊”。</p>
+<p>等我跑到海堤上，远处的岬角只剩下窄窄的一道金边，转眼也暗了下去，我觉得自己白跑了一趟，又不甘心立刻就走，便在通往沙滩的石阶上坐下来，剥了个橘子。</p>
+<p>那天潮水退得很远，沙滩上留着一洼一洼的水。天边有一朵橘红色的云，低头看，石阶下的那洼水里也有一朵。</p>
+<p>一条小狗从云里跑过去，把整朵云踩碎了。远处有人吹了声口哨，那朵云刚刚拼好，小狗又从云里跑了回来。</p>
+<p>想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。</p>
+<p>有好些年，我听别人说话，心里也有这么一只走得飞快的表。</p>
+<p>朋友兴冲冲地来跟我讲，他做成了一件很了不起的事。我回他一句“WOC”，后面跟着一长串感叹号。每个感叹号都出自真心。</p>
+<p>可他讲到一半，我就有些走神，脑子里飞快地算起了我俩的年龄差。要是他比我小，就得把几年前的自己翻出来审一审。人家都能干成这么大的事了，你在他这个年纪干吗呢？</p>
+<p>要是他比我大个五六岁，我就会心安理得，平白无故地又挣了五六年。</p>
+<p>人家好容易有点儿开心的事，特地和我讲，我却偷偷摸摸地在桌子底下支了擂台，想来他也挺冤枉的。</p>
+<p>在今年，我习惯性地听着，那点熟悉的心慌又来了。好在趁它还没把我拽走，我多问了一句。</p>
+<blockquote>
+<p>“后来呢？”<br>“你是怎么想到的？”<br>“那你什么时候才知道，这事儿真成了？”</p>
+</blockquote>
+<p>我慢慢发现，一个人讲到自己最得意的地方，往往讲得相当简略，仿佛多讲两个字就显得他很没出息。你得追问几遍，他才肯把那天夜里发生的事，从头到尾，眉飞色舞地讲给你听。</p>
+<p>我以前漏听了好多这样的好故事。</p>
+<p>到年底，偶尔也能把这点儿耐心分给自己了。譬如承认我很羡慕一个人，承认一场顺风顺水的比赛也会让我失落，承认我对那个来得太快的将来，既好奇，又实在有些害怕。</p>
+<p>以前每承认一件这样的事，后面都得跟上一句气势汹汹的誓言，好似非得把明年的自己押在这里，今天的我才配安安稳稳地睡个觉。</p>
+<h2 id="chapter-04" tabindex="-1"><span aria-hidden="true">04</span><span class="chap-name"><span>今年就让明年的我</span><span>两手空空地来吧</span></span></h2>
+<p>今天我换了博客地址，<a href="https://wh1-plash.github.io/">https://wh1-plash.github.io/</a>，那么远的地方第一篇随笔我取了这个名字<code>The Origin.</code> ——原点。</p>
+<blockquote>
+<p>“要是能再去一趟海边，去看2026年的最后一场日落多好啊。”</p>
+</blockquote>
+<figure class="sunset">
+        <a class="picture" href="../images/origin-sea.jpg" aria-label="放大图片，海面上的船、城市剪影和落日">
+          <img src="../images/origin-sea.jpg" alt="海面上的船、城市剪影和落日" width="1279" height="1706" loading="lazy" decoding="async">
+        </a>
+      </figure>
+<p>倘若许多年前那个一心想当高手的家伙肯来赴约，我猜他一路上都要看表，隔老远就能看见他边跑边朝西张望，跑到我跟前，气还没喘匀。</p>
+<blockquote>
+<p>“没来晚吧？”<br>“没，刚好。”</p>
+</blockquote>
+<p>我往旁边挪一挪，给他腾个位置，分他一个橘子。</p>
+<p>我们坐在石阶上剥橘子，看太阳一点点沉到岬角背后去，海上那条晃得人睁不开眼的金光，渐渐细成一根线，断了。我扭头看他，最后一点夕阳正从他的耳廓透过来，连细小的绒毛都是金色的。</p>
+<p>天还得有一会儿才黑，够我慢慢跟他讲讲这些年都干了些什么。讲到今年那场比赛，我俩多半会很不厚道地笑出声来。</p>
+<blockquote>
+<p>“这个你会么？”<br>“还不会。”<br>“那你笑什么？”</p>
+</blockquote>
+<p>我本想照着当年练过很多遍的样子，潇洒地挽起袖子。可十二月的海风实在太冷了，我又把两只手往袖筒里缩了缩，“有点意思。”</p>
+<h2 id="chapter-05" tabindex="-1"><span aria-hidden="true">05</span><span class="chap-name">新的一年</span></h2>
+<p>不论是否相识，2027，祝看到这儿的你，天天开心。希望大家都能去奋力追求自己所爱的人和事，也希望我们都能够诚实地对待每一个当下，用每一个当下去触摸永恒，用每一个当下去做你应该做的事情，用每一个当下去爱你身边的人，用每一个当下去传递温暖，尤其在这样一个寒冷的冬天。</p>
+<p><span>算法能给出答案，</span><span>却算不出你我的相逢，</span><span>我们明年再见！</span></p>
+</div>
+          <div class="signoff" aria-hidden="true"><span></span><svg viewBox="0 0 64 30" width="64" height="30" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 15a12 12 0 0 1 24 0M4 16h56M14 21h36M24 26h16"/></svg><span></span></div>
+          <div class="end-links">
+            <a class="back" href="../index.html#latest">← 最新文章</a>
+            <a href="../index.html#archive">全部文章 →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <dialog id="picture-view" aria-label="查看原图">
+      <div class="viewer-bar">
+        <button type="button" id="actual">原始尺寸</button>
+        <button type="button" id="dismiss" aria-label="关闭图片"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="viewer-area" tabindex="0"><img alt=""></div>
+    </dialog>
+
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 wh1pl@sh-blog</span>
+      <div>
+        <a href="https://github.com/Wh1-plash" aria-label="GitHub 主页" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.15v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg></a>
+        <a href="../feed.xml" aria-label="订阅 RSS" title="订阅 RSS">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          RSS
+        </a>
+      </div>
+    </div>
+  </footer>
+  <dialog aria-label="站内搜索" id="finder">
+    <div class="searchbar">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      <input autofocus id="query" type="search" placeholder="搜索文章、栏目和个人介绍" aria-label="搜索文章、栏目和个人介绍">
+      <button id="close" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <script type="application/json" id="catalog">[{"title":"The Origin.","summary":"2026 年终总结。想想也好笑，我一路跑着去海边，等太阳落下去了，才想起要看看海。","section":"个人随笔","kind":"essays","tags":["年终总结"],"date":"2026-12-31","url":"../articles/origin.html"}]</script>
+  <script>(() => {
+  const one = s => document.querySelector(s);
+  const many = s => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+  const posts = JSON.parse(one('#catalog').textContent);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = one('#nav'), menu = one('#menu'), theme = one('#light');
+  const finder = one('#finder'), query = one('#query'), results = one('.results');
+  const current = (el, match) => match ? el.setAttribute('aria-current','page') : el.removeAttribute('aria-current');
+  const title = document.title;
+
+  function setMenu(open) {
+    nav.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.onclick = () => setMenu(!nav.classList.contains('open'));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  matchMedia('(max-width:760px)').addEventListener('change',() => setMenu(false));
+  function labelTheme() {
+    theme.title = root.dataset.theme === 'light' ? '切换到深色' : '切换到浅色';
+    theme.setAttribute('aria-label',theme.title);
+  }
+  labelTheme();
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('wh1-blog-theme',root.dataset.theme); } catch {}
+    labelTheme();
+    document.dispatchEvent(new Event('palettechange'));
+  };
+
+  const home = one('#home') ? '' : '../index.html';
+  if (!home) {
+    const tide = one('.tide g');
+    for (let i=0;i<24;i++) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d',`M0 ${90+i*2} C180 ${-150+i*9} 295 ${270-i*6} 510 ${104-i*2}
+        S800 ${14+i*7} 940 ${68+i*2} S1140 ${30+i*7} 1200 ${75+i*2}`);
+      tide.append(line);
+    }
+    const labels = {home:'首页',about:'关于我',archive:'文章归档',tags:'标签',tech:'技术笔记',essays:'个人随笔'};
+    function render(animate=false) {
+      const hash = location.hash.slice(1);
+      const route = hash.split('/')[0];
+      const page = Object.hasOwn(labels,route) ? route : 'home';
+      const category = page==='tech' || page==='essays';
+      const view = category ? 'archive' : page;
+      document.title = page === 'home' ? title : labels[page]+' · '+title;
+      for (const el of many('.view')) el.hidden = el.id !== view;
+      many('[data-view]').forEach(el => current(el,el.dataset.view === view));
+      if (view === 'archive') {
+        many('[data-kind]').forEach(el => current(el,el.dataset.kind === page));
+        let count = 0;
+        for (const el of many('.archive-link')) {
+          el.hidden = category && el.dataset.section !== page;
+          if (!el.hidden) count++;
+        }
+        for (const group of many('.archive-year')) group.hidden = !group.querySelector('a:not([hidden])');
+        one('#archive .empty').hidden = count > 0;
+      }
+      if (view === 'tags') {
+        let tag = '';
+        try { tag = decodeURIComponent(hash.slice(5)); } catch {}
+        if (!posts.some(p => p.tags.includes(tag))) tag = '';
+        many('[data-tag]').forEach(el => current(el,el.dataset.tag === tag));
+        many('#filtered .entry').forEach((el,i) => { el.hidden = !!tag && !posts[i].tags.includes(tag); });
+      }
+      const target = hash === 'latest' || hash === 'writing' ? one('#writing') : one('main');
+      const behavior = motion.matches || !animate || view !== 'home' ? 'instant' : 'smooth';
+      if (target === one('main')) window.scrollTo({top:0,behavior});
+      else target.scrollIntoView({block:'start',behavior});
+      if (animate || hash) target.focus({preventScroll:true});
+    }
+    document.addEventListener('click',e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (finder.open) finder.close();
+      setMenu(false);
+      if (a.hash !== location.hash) history.pushState(null,'',a.hash);
+      render(true);
+    });
+    window.addEventListener('hashchange',() => render());
+    render();
+  }
+
+  const indexed = [
+    {title:'关于我',url:'#about',section:'Wh1-plash',text:(one('.profile')?.textContent || '网络安全 电子数据取证 wh1pl@sh')+' whoami AI安全 网络攻防 电子取证'},
+    ...posts.map(p => ({...p,text:p.summary+' '+p.tags.join(' ')})),
+    {title:'最新文章',url:'#latest',section:'首页',text:'最近文章'},
+    {title:'文章归档',url:'#archive',section:'栏目',text:'全部文章'},
+    {title:'技术笔记',url:'#tech',section:'栏目',text:''},
+    {title:'个人随笔',url:'#essays',section:'栏目',text:''},
+    {title:'标签',url:'#tags',section:'栏目',text:''}
+  ];
+  function search() {
+    const words = query.value.toLowerCase().trim().split(/\s+/);
+    results.replaceChildren();
+    for (const item of indexed) {
+      const text = [item.title,item.section,item.text].join(' ').toLowerCase();
+      if (!words.every(word => text.includes(word))) continue;
+      const row = document.createElement('a'), small = document.createElement('small');
+      row.className = 'result';
+      row.href = item.url.startsWith('#') ? home+item.url : item.url;
+      row.textContent = item.title;
+      small.textContent = item.section;
+      row.append(small);
+      results.append(row);
+    }
+    if (!results.childElementCount) {
+      const p = document.createElement('p');
+      p.textContent = '没有找到匹配的内容';
+      results.append(p);
+    }
+  }
+  function openSearch() {
+    setMenu(false);
+    query.value = '';
+    search();
+    finder.showModal();
+    query.focus();
+  }
+  query.oninput = search;
+  one('#search').onclick = openSearch;
+  one('#close').onclick = () => finder.close();
+  finder.onclick = e => { if (e.target === finder) finder.close(); };
+  document.addEventListener('keydown', e => {
+    if (e.isComposing || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'Escape') {
+      if (finder.open) { e.preventDefault(); finder.close(); }
+      else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+    } else if (finder.open) {
+      if (e.key === 'Enter' && e.target === query) results.querySelector('a')?.click();
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const options = [query,...many('.result')];
+        options[(options.indexOf(e.target)+(e.key === 'ArrowDown'?1:-1)+options.length)%options.length].focus();
+      }
+    } else if (e.key === '/' && !e.target.matches('input,textarea,[contenteditable]')) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+})();
+</script>
+  <script>(() => {
+  const el = selector => document.querySelector(selector);
+  const prose = el('.origin-prose'), buttons = [el('#shrink'),el('#grow')];
+  let size = 0;
+  try { size = Math.max(-2,Math.min(4,Number(localStorage.getItem('wh1-reading-size'))||0)); } catch {}
+  function resize(delta) {
+    size = Math.max(-2,Math.min(4,size+delta));
+    prose.style.setProperty('--adjust',size+'px');
+    buttons[0].disabled = size <= -2;
+    buttons[1].disabled = size >= 4;
+    try { localStorage.setItem('wh1-reading-size',size); } catch {}
+  }
+  resize(0);
+  buttons[0].onclick = () => resize(-1);
+  buttons[1].onclick = () => resize(1);
+  const chapters = [...prose.querySelectorAll('h2')];
+  const contents = el('#chapters'), jump = el('.jump');
+  function expand(show) {
+    contents.classList.toggle('expanded',show);
+    jump.setAttribute('aria-expanded',String(show));
+  }
+  jump.onclick = () => expand(!contents.classList.contains('expanded'));
+  document.addEventListener('click',e=>{
+    if (!jump.contains(e.target)) expand(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && contents.classList.contains('expanded')) {
+      expand(false);
+      jump.focus();
+    }
+  });
+  const track = el('.track div');
+  let last=-1, frame=0;
+  function refresh() {
+    frame = 0;
+    const progress = Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+    track.style.transform = 'scaleX('+progress+')';
+    const edge = Math.max(145,innerHeight*.28);
+    let current = 0;
+    for (const [i,heading] of chapters.entries()) {
+      if (heading.getBoundingClientRect().top <= edge) current = i;
+    }
+    if (progress > .997) current = chapters.length-1;
+    if (last !== current) {
+      contents.children[last]?.removeAttribute('aria-current');
+      contents.children[current]?.setAttribute('aria-current','location');
+      last=current;
+    }
+  }
+  function schedule() { if (!frame) frame=requestAnimationFrame(refresh); }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  new ResizeObserver(schedule).observe(prose);
+  refresh();
+
+  const dialog=el('#picture-view'), area=el('.viewer-area'), image=el('.viewer-area img');
+  function zoom(actual) {
+    area.classList.toggle('full',actual);
+    const natural = Number(image.dataset.natural);
+    const fits = natural <= area.clientWidth*.96 && Number(image.dataset.height) <= area.clientHeight*.96;
+    image.style.setProperty('--zoom-width',(fits ? natural*2 : natural)+'px');
+    el('#actual').textContent=actual?'适应屏幕':(fits?'放大两倍':'原始尺寸');
+    area.scrollTo(0,0);
+  }
+  for (const a of document.querySelectorAll('.picture')) {
+    a.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !dialog.showModal) return;
+      e.preventDefault();
+      image.dataset.natural=a.firstElementChild.getAttribute('width');
+      image.dataset.height=a.firstElementChild.getAttribute('height');
+      image.src=a.href;
+      image.alt=a.firstElementChild.alt;
+      dialog.showModal();
+      zoom(false);
+    };
+  }
+  image.onclick = el('#actual').onclick = () => zoom(!area.classList.contains('full'));
+  el('#dismiss').onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target===dialog || e.target===area) dialog.close(); };
+})();
+</script>
+</body>
+</html>
