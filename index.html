@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Wh1-plash 的个人博客，记录网络攻防、电子取证、AI 安全与生活随笔。">
+  <title>wh1pl@sh-blog</title>
+  <link rel="canonical" href="https://wh1-plash.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c15'/%3E%3Cpath fill='%2367f4dd' d='M4 16h9l6 24 11-24h8l5 24 11-24h9L46 50h-9l-5-21-10 21h-9Z'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="wh1pl@sh-blog" href="feed.xml">
+  <script>
+    try { if (localStorage.getItem('wh1-blog-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
+  <style>:root {
+  color-scheme:dark;
+  --bg:#070e18; --fg:#f4f8fc; --copy:#b1c0d0; --muted:#8ca0b5; --rule:#1c2a3b;
+  --accent:#62f4db; --shade:#238f92; --button:#62efd8; --ink:#042523;
+  --surface:#0c1624; --glass:#0e213484; --hover:#5af3df0d; --stroke:#7798ad57;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --bar:76px;
+}
+[data-theme=light] {
+  color-scheme:light;
+  --bg:#f9fcfe; --fg:#0c1d2d; --copy:#3a5366; --muted:#4b6275; --rule:#dce5ed;
+  --accent:#007b73; --shade:#67cebf; --button:#007b73; --ink:white;
+  --surface:white; --glass:#fcffff94; --hover:#19888b0d; --stroke:#28547747;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,ul { margin:0 }
+body {
+  color:var(--fg); background:var(--bg); font:16px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; min-height:100svh;
+}
+::selection { background:var(--button); color:var(--ink) }
+a { color:inherit; text-decoration:none }
+button,input { font:inherit; background:transparent; color:inherit; border:0; padding:0 }
+button { cursor:pointer; display:inline-grid; place-items:center; width:40px; height:40px; border-radius:8px }
+a,button { touch-action:manipulation; transition:color .17s,background-color .17s,border-color .17s }
+button:hover { color:var(--accent); background:var(--hover) }
+a:hover { color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+[hidden],#menu,.moon,[data-theme=light] .sun,.play,.stopped .pause { display:none }
+[data-theme=light] .moon,.stopped .play { display:block }
+.icon,.focus svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.wrap { width:min(84%,1152px); margin-inline:auto }
+.skip { position:fixed; left:12px; top:12px; transform:translateY(-180%); padding:8px 16px; background:var(--bg); z-index:10 }
+.skip:focus { transform:none }
+header { position:sticky; top:0; z-index:5; background:var(--bg); box-shadow:0 1px 0 var(--rule) }
+.bar,.brand,.tools,nav,.links,.links a,.foot,.foot div,.foot a,.searchbar,.result,.sections,.tags,.byline { display:flex; align-items:center }
+.bar { height:var(--bar) }
+.brand { gap:12px; font-size:21px; letter-spacing:-.65px; font-weight:700; line-height:1.2 }
+.brand .suffix { font-weight:450; color:var(--copy) }
+nav { margin-left:auto; gap:clamp(24px,3vw,46px); height:100% }
+nav a { color:var(--copy); font-size:15px; font-weight:500; position:relative; padding:10px 1px }
+nav a[aria-current],.sections a[aria-current] { color:var(--accent) }
+nav a[aria-current]:after { content:""; position:absolute; height:2px; background:currentColor; left:20%; right:20%; bottom:3px; border-radius:3px }
+.tools { color:var(--copy); margin:0 -8px 0 40px; gap:11px }
+.sep { display:block; width:1px; height:18px; background:var(--rule) }
+#search { display:flex; align-items:center; justify-content:center; gap:9px; width:66px }
+kbd { font:13px/19px var(--mono); border-radius:4px; border:1px solid var(--stroke); width:19px; color:var(--muted) }
+main { flex:1 }
+main:focus,.profile:focus,.latest:focus { outline:none }
+.view,.profile,.latest,main { scroll-margin-top:var(--bar) }
+.hero { position:relative; isolation:isolate; background:linear-gradient(115deg,var(--bg),var(--surface)); border-bottom:1px solid var(--rule) }
+#horizon { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; z-index:-1 }
+.hero-inner { position:relative; min-height:clamp(480px,39vw,612px); display:flex; align-items:center }
+.intro { padding-block:55px 60px }
+#terminal { display:flex; align-items:center; width:fit-content; height:25px; color:var(--accent); font:500 17px/1.4 var(--mono); white-space:pre; text-align:left; gap:10px }
+#terminal:hover { background:none }
+.prompt { font-size:.92em }
+#command { position:relative }
+#command:after { content:""; position:absolute; width:2px; height:1em; left:calc(100% + 2px); top:.2em; background:currentColor }
+#answer { font-size:.92em; color:var(--copy); opacity:.86 }
+#answer:before { content:"→"; color:var(--muted); padding:0 .7em 0 .25em }
+#terminal:has(#answer:not(:empty)) #command:after,#answer:empty { display:none }
+#terminal:hover #answer { opacity:1 }
+h1 { letter-spacing:-.035em; line-height:1.15 }
+#my-name { font:700 clamp(59px,7.15vw,108px)/1.1 "Segoe UI",Arial,sans-serif; letter-spacing:-.054em; margin:13px 0 20px -.04em }
+.cursor { display:inline-block; height:.078em; width:.47em; margin-left:.1em; background:var(--accent); vertical-align:baseline }
+.intro p { font-size:clamp(18px,1.45vw,23px); letter-spacing:.045em; color:var(--copy) }
+.links { gap:16px; margin-top:35px }
+.links a { gap:11px; border-radius:8px; justify-content:center; height:47px; font-size:15px; font-weight:600; padding:0 23px }
+.profile-link { background:var(--button); color:var(--ink) }
+.profile-link:hover { color:var(--ink); filter:brightness(1.09) }
+.profile-link svg { transition:transform .2s; width:18px }
+.profile-link:hover svg { transform:translateY(2px) }
+.git { border:1px solid var(--stroke); background:var(--glass); backdrop-filter:blur(5px) }
+.git:hover,#motion:hover { border-color:var(--accent) }
+.external { width:15px; height:15px }
+#motion { position:absolute; right:0; bottom:24px; height:34px; width:34px; border:1px solid var(--stroke); background:var(--glass); color:var(--copy); border-radius:50% }
+#motion svg { width:17px; height:17px; stroke-width:2.4 }
+#motion:hover { color:var(--accent) }
+.profile { display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(64px,10vw,145px); align-items:center; padding-block:clamp(52px,4.9vw,79px) }
+.bio h2 { font-size:28px; letter-spacing:-.02em; display:flex; align-items:center; line-height:1.35; gap:13px; margin-bottom:22px }
+.slash { color:var(--accent); font:600 .84em/1 var(--mono); letter-spacing:-.1em }
+.bio p { color:var(--copy); line-height:1.98; font-size:16px; text-wrap:balance }
+.bio p+p { margin-top:9px }
+.profile:target h2 { color:var(--accent) }
+.focus { list-style:none; padding:0 }
+.focus li { display:flex; align-items:center; gap:18px; padding-block:19px }
+.focus li+li { border-top:1px solid var(--rule) }
+.focus svg { width:29px; height:29px; color:var(--accent); stroke-width:1.65 }
+.focus h3 { font-size:16px; white-space:nowrap; font-weight:550 }
+.focus span { margin-left:auto; font:14px/1.5 var(--mono); color:var(--muted) }
+footer { margin-top:auto }
+.foot { justify-content:space-between; padding-block:25px; border-top:1px solid var(--rule); color:var(--muted); font:13px/1.5 var(--mono) }
+.foot div { gap:24px }
+.foot a { gap:6px; height:36px }
+.sub,.latest { max-width:890px; padding-block:70px }
+.latest { border-top:1px solid var(--rule) }
+.sub h1 { font-size:36px; margin-bottom:40px }
+.sub h2 { margin-block:35px 10px; color:var(--muted); font:19px/1.5 var(--mono) }
+.archive-link,.entry { display:flex; gap:25px; border-bottom:1px solid var(--rule); padding-block:18px }
+.archive-link time,.byline { font:14px/1.8 var(--mono); color:var(--muted) }
+.sections,.tags { gap:24px; flex-wrap:wrap; margin-bottom:22px; font-weight:550 }
+.tags { gap:8px }
+.tags a { border:1px solid var(--stroke); border-radius:7px; padding:5px 13px }
+.tags [aria-current] { color:var(--ink); background:var(--button) }
+.entry { gap:36px; padding-block:30px }
+.byline { align-items:flex-start; flex-direction:column; flex-shrink:0 }
+.entry h3 { font-size:23px; line-height:1.4 }
+.entry p { line-height:1.85; color:var(--copy); margin:8px 0 }
+.tag { color:var(--accent); margin-right:12px; font-size:14px }
+.empty { color:var(--muted); text-align:center; padding:80px 0 }
+.empty p { margin:10px 0 20px }
+.empty a { display:inline-block; color:var(--accent); font-size:14px; padding:5px 12px }
+dialog { width:min(590px,92%); max-width:none; max-height:78svh; background:var(--surface); color:var(--fg); padding:0; margin:14svh auto auto;
+  border-radius:15px; border:1px solid var(--stroke); box-shadow:0 32px 120px #0004 }
+dialog::backdrop { background:#00091896; backdrop-filter:blur(6px) }
+body:has(dialog[open]) { overflow:hidden }
+.searchbar { padding:12px 15px 12px 22px; gap:15px; color:var(--muted); border-bottom:1px solid var(--rule) }
+input { flex:1; min-width:0; outline:none!important; color:var(--fg) }
+input::placeholder { color:var(--muted) }
+.results { max-height:54svh; overflow-y:auto; padding:10px }
+.result { justify-content:space-between; border-radius:8px; padding:13px; gap:10px }
+.result:hover,.result:focus-visible { background:var(--hover) }
+.result small,.results p { color:var(--muted) }
+.result small { white-space:nowrap }
+.results p { text-align:center; padding:32px 0 }
+@media(max-width:1000px) {
+  .wrap { width:88% }
+  .tools { margin-left:24px; gap:7px }
+  .profile { gap:50px; grid-template-columns:1.15fr 1fr }
+  .focus span { font-size:12px }
+  .focus li { gap:12px }
+  .hero-inner { min-height:444px }
+}
+@media(max-width:760px) {
+  :root { --bar:65px }
+  .brand { gap:8px; font-size:18px }
+  .brand svg { width:32px }
+  .tools { margin-left:auto; gap:2px }
+  kbd,.sep { display:none }
+  #search { width:40px }
+  #menu { display:grid }
+  nav { display:none; position:absolute; inset:var(--bar) 0 auto; height:auto; border-block:1px solid var(--rule); background:var(--bg); padding:10px 0 18px; box-shadow:0 32px 42px #0002 }
+  nav.open { display:grid; grid-template-columns:1fr 1fr; gap:0 }
+  nav a { padding:14px; text-align:center }
+  nav a[aria-current]:after { display:none }
+  .hero-inner { min-height:clamp(570px,111vw,700px); align-items:flex-start }
+  .intro { padding-block:clamp(44px,9vw,65px) 0 }
+  #terminal { font-size:clamp(13px,3.85vw,16px); gap:7px }
+  #my-name { font-size:clamp(51px,13.8vw,82px); margin-block:11px 13px }
+  .intro p { font-size:clamp(16px,3.9vw,19px) }
+  .links { margin-top:24px; gap:12px }
+  .links a { height:44px; padding-inline:18px; gap:8px }
+  #motion { bottom:18px }
+  .profile { grid-template-columns:1fr; gap:20px; padding-block:44px 36px }
+  .bio h2 { font-size:24px; margin-bottom:17px }
+  .bio p { font-size:15.5px; line-height:1.9 }
+  .focus li { gap:15px; padding-block:17px }
+  .focus span { font-size:13px }
+  .foot { padding-block:18px; font-size:12px }
+  .foot div { gap:16px }
+  .sub,.latest { padding-block:42px }
+  .sub h1 { font-size:30px }
+  .entry { flex-direction:column; gap:6px }
+  .byline { flex-direction:row; gap:12px }
+  .searchbar { gap:10px; padding-inline:14px 9px }
+}
+@media(max-width:360px) {
+  .brand { font-size:16px }
+  .brand svg { width:28px }
+  .tools button,#search { width:36px }
+  #my-name { font-size:14.2vw }
+  .intro p { letter-spacing:.01em }
+  .links a { padding-inline:13px; font-size:14px }
+  .focus h3 { font-size:14px }
+  .focus span { font-size:11px }
+  .focus li { gap:10px }
+  .foot div { gap:12px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="wh1pl@sh-blog 首页">
+        <svg viewBox="0 0 54 36" width="39" height="28" fill="none" aria-hidden="true">
+          <path fill="var(--fg)" d="M0 3h8l5.6 20L23 3h8L16.5 33h-8z"/>
+          <path fill="var(--accent)" d="M23 3h8l5.25 20L46 3h8L39.5 33h-8z"/>
+          <path fill="var(--shade)" d="m23 3 3.5 12.4L22 24.5l-3.2-12.6z"/>
+        </svg>
+        <span>wh1pl@sh<span class="suffix">-blog</span></span>
+      </a>
+      <nav id="nav" aria-label="博客导航">
+        <a data-view="home" href="#home" aria-current="page">首页</a>
+        <a data-view="archive" href="#archive">归档</a>
+        <a data-view="tags" href="#tags">标签</a>
+        <a data-view="about" href="#about">关于</a>
+      </nav>
+      <div class="tools">
+        <button id="search" data-search title="搜索 (/)" aria-label="搜索" aria-keyshortcuts="/">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/></svg><kbd>/</kbd>
+        </button>
+        <span class="sep"></span>
+        <button id="light" title="切换主题" aria-label="切换到浅色"><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+        <button id="menu" aria-label="切换导航" aria-controls="nav" aria-expanded="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home" class="view">
+      <section class="hero" aria-labelledby="my-name">
+        <canvas id="horizon" aria-hidden="true"></canvas>
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <button type="button" id="terminal" title="下一条命令" aria-label="显示下一条模拟命令">
+              <span class="prompt" aria-hidden="true">❯</span>
+              <span id="command" aria-hidden="true">cat /flag</span>
+              <span id="answer" aria-hidden="true">flag{sunset}</span>
+            </button>
+            <h1 id="my-name">wh1pl@sh<span aria-hidden="true" class="cursor"></span></h1>
+            <p>研究网络安全，记录技术与日常。</p>
+            <div class="links">
+              <a href="#about" class="profile-link">关于我<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+              <a class="git" href="https://github.com/Wh1-plash" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.15v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>GitHub<svg viewBox="0 0 24 24" aria-hidden="true" class="icon external"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            </div>
+          </div>
+          <button id="motion" aria-label="暂停动画" title="暂停动画" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 6v12m8-12v12"/><path class="play" d="m8 5 10 7-10 7Z"/></svg>
+          </button>
+        </div>
+      </section>
+      <section class="wrap profile" id="about" aria-labelledby="aboutTitle" tabindex="-1">
+        <div class="bio">
+          <h2 id="aboutTitle"><span class="slash" aria-hidden="true">//</span> 关于我</h2>
+          <p>你好，我是wh1pl@sh，喜欢研究网络安全、电子数据取证、AI，还有些乱七八槽的东西，喜欢去海边看日落。</p>
+          <p>这里放我的技术笔记，也写偶尔想起的故事。</p>
+        </div>
+        <ul class="focus" aria-label="关注方向">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m10 12 4 4-4 4m6 0h6"/></svg>
+            <h3>网络安全</h3><span lang="en">Network Security</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14C5 4 17-.1 24 6m3 5c2 6-1 13-3 16M4 22q1-2 1-4m3 7q2-4 1-10a7 7 0 0 1 14-.5q.4 8-3 14M11 28q3-6 2-13c-.3-4 6-5 6 0q.4 5-1 8m-1 3-1 3m0-13v3"/></svg>
+            <h3>电子数据取证</h3><span lang="en">Digital Forensics</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><g><path d="m14 5-8 5v12l8 5m4 0 8-5V10l-8-5m-2 2v6M8 12l5 3m6 2 5 3m0-8-5 3m-6 2-5 3m8-1v6"/><circle cx="6" cy="11" r="2.2"/><circle cx="6" cy="21" r="2.2"/><circle cx="16" cy="5" r="2.2"/><circle cx="16" cy="16" r="3.2"/><circle cx="26" cy="11" r="2.2"/><circle cx="26" cy="21" r="2.2"/><circle cx="16" cy="27" r="2.2"/></g></svg>
+            <h3>AI 安全</h3><span lang="en">AI Security</span>
+          </li>
+        </ul>
+      </section>
+      <section id="writing" class="wrap latest" tabindex="-1" aria-label="文章" hidden>
+        <div class="sections" role="group" aria-label="文章栏目">
+          <a href="#latest" data-kind="home" aria-current="page">最新文章</a>
+          <a href="#tech" data-kind="tech">技术笔记</a>
+          <a href="#essays" data-kind="essays">个人随笔</a>
+        </div>
+
+        <div class="empty">
+  <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-linejoin="round">
+      <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
+      <path d="M75 15v11h11M59 35h19M59 41h19M59 47h11" stroke-width="1.25"/>
+      <path opacity=".38" d="M44 21v45h35M95 14v6m-3-3h6M28 40h8m-4-4v8m71 7h6m-3-3v6"/>
+      <path stroke-dasharray="1 5" opacity=".55" d="M5 26h34m52 12h38M13 56h22"/>
+    </g>
+  </svg>
+  <p>暂无文章</p>
+  <a href="#home">← 返回首页</a>
+</div>
+
+      </section>
+    </div>
+    <section id="archive" class="wrap view sub" hidden>
+      <h1><span class="slash" aria-hidden="true">//</span> 文章归档</h1>
+      <div class="empty">
+  <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-linejoin="round">
+      <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
+      <path d="M75 15v11h11M59 35h19M59 41h19M59 47h11" stroke-width="1.25"/>
+      <path opacity=".38" d="M44 21v45h35M95 14v6m-3-3h6M28 40h8m-4-4v8m71 7h6m-3-3v6"/>
+      <path stroke-dasharray="1 5" opacity=".55" d="M5 26h34m52 12h38M13 56h22"/>
+    </g>
+  </svg>
+  <p>暂无文章</p>
+  <a href="#home">← 返回首页</a>
+</div>
+
+    </section>
+    <section id="tags" class="wrap view sub" hidden>
+      <h1><span class="slash" aria-hidden="true">//</span> 标签</h1>
+      <div class="tags"></div>
+      <div id="filtered"><div class="empty">
+  <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-linejoin="round">
+      <path d="M51 15h24l11 11v34H51Z" fill="currentColor" fill-opacity=".055" stroke-width="1.35"/>
+      <path d="M75 15v11h11M59 35h19M59 41h19M59 47h11" stroke-width="1.25"/>
+      <path opacity=".38" d="M44 21v45h35M95 14v6m-3-3h6M28 40h8m-4-4v8m71 7h6m-3-3v6"/>
+      <path stroke-dasharray="1 5" opacity=".55" d="M5 26h34m52 12h38M13 56h22"/>
+    </g>
+  </svg>
+  <p>暂无文章</p>
+  <a href="#home">← 返回首页</a>
+</div>
+</div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 wh1pl@sh-blog</span>
+      <div>
+        <a href="https://github.com/Wh1-plash" aria-label="GitHub 主页" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.15v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg></a>
+        <a href="feed.xml" aria-label="订阅 RSS" title="订阅 RSS">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          RSS
+        </a>
+      </div>
+    </div>
+  </footer>
+  <dialog aria-label="站内搜索" id="finder">
+    <div class="searchbar">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg>
+      <input autofocus id="query" type="search" placeholder="搜索文章、栏目和个人介绍" aria-label="搜索文章、栏目和个人介绍">
+      <button id="close" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <script type="application/json" id="catalog">[]</script>
+  <script>(() => {
+  const one = s => document.querySelector(s);
+  const many = s => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+  const posts = JSON.parse(one('#catalog').textContent);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = one('#nav'), menu = one('#menu'), theme = one('#light');
+  const finder = one('#finder'), query = one('#query'), results = one('.results');
+  const current = (el, match) => match ? el.setAttribute('aria-current','page') : el.removeAttribute('aria-current');
+  const title = document.title;
+
+  function setMenu(open) {
+    nav.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.onclick = () => setMenu(!nav.classList.contains('open'));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) setMenu(false);
+  });
+  matchMedia('(max-width:760px)').addEventListener('change',() => setMenu(false));
+  function labelTheme() {
+    theme.title = root.dataset.theme === 'light' ? '切换到深色' : '切换到浅色';
+    theme.setAttribute('aria-label',theme.title);
+  }
+  labelTheme();
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('wh1-blog-theme',root.dataset.theme); } catch {}
+    labelTheme();
+    document.dispatchEvent(new Event('palettechange'));
+  };
+
+  const labels = {home:'首页',about:'关于我',archive:'文章归档',tags:'标签',tech:'技术笔记',essays:'个人随笔'};
+  function render(animate=false) {
+    const hash = location.hash.slice(1);
+    const route = hash.split('/')[0];
+    const page = Object.hasOwn(labels,route) ? route : 'home';
+    const view = ['archive','tags'].includes(page) ? page : 'home';
+    const category = ['tech','essays'].includes(page);
+    const kind = category ? page : 'home';
+    const writing = one('#writing');
+    document.title = page === 'home' ? title : labels[page]+' · '+title;
+    for (const el of many('.view')) el.hidden = el.id !== view;
+    many('[data-view]').forEach(el => current(el,el.dataset.view === (category ? 'home' : page)));
+    many('[data-kind]').forEach(el => current(el,el.dataset.kind === kind));
+    writing.hidden = !category && !posts.length;
+    let count = 0;
+    many('#writing .entry').forEach(el => {
+      el.hidden = category && !el.classList.contains(kind);
+      if (!el.hidden) count++;
+    });
+    one('#writing .empty').hidden = !!count;
+    if (view === 'tags') {
+      let tag = '';
+      try { tag = decodeURIComponent(hash.slice(5)); } catch {}
+      if (!posts.some(p => p.tags.includes(tag))) tag = '';
+      many('[data-tag]').forEach(el => current(el,el.dataset.tag === tag));
+      many('#filtered .entry').forEach((el,i) => { el.hidden = !!tag && !posts[i].tags.includes(tag); });
+    }
+    const target = page === 'about' ? one('#about') : category || page === 'home' && hash === 'latest' && posts.length ? writing : one('main');
+    const behavior = motion.matches || !animate || view !== 'home' ? 'instant' : 'smooth';
+    if (target === one('main')) window.scrollTo({top:0,behavior});
+    else target.scrollIntoView({block:'start',behavior});
+    if (animate || hash) target.focus({preventScroll:true});
+  }
+  document.addEventListener('click',e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (finder.open) finder.close();
+    setMenu(false);
+    if (a.hash !== location.hash) history.pushState(null,'',a.hash);
+    render(true);
+  });
+  window.addEventListener('hashchange',() => render());
+  render();
+
+  const indexed = [
+    {title:'关于我',url:'#about',section:'Wh1-plash',text:one('.profile').textContent+' whoami AI安全 网络攻防 电子取证'},
+    ...posts.map(p => ({...p,text:p.summary+' '+p.tags.join(' ')})),
+    {title:'文章归档',url:'#archive',section:'栏目',text:'技术笔记 个人随笔'},
+    {title:'标签',url:'#tags',section:'栏目',text:''}
+  ];
+  function search() {
+    const words = query.value.toLowerCase().trim().split(/\s+/);
+    results.replaceChildren();
+    for (const item of indexed) {
+      const text = [item.title,item.section,item.text].join(' ').toLowerCase();
+      if (!words.every(word => text.includes(word))) continue;
+      const row = document.createElement('a'), small = document.createElement('small');
+      row.className = 'result';
+      row.href = item.url;
+      row.textContent = item.title;
+      small.textContent = item.section;
+      row.append(small);
+      results.append(row);
+    }
+    if (!results.childElementCount) {
+      const p = document.createElement('p');
+      p.textContent = '没有找到匹配的内容';
+      results.append(p);
+    }
+  }
+  function openSearch() {
+    setMenu(false);
+    query.value = '';
+    search();
+    finder.showModal();
+    query.focus();
+  }
+  query.oninput = search;
+  one('#search').onclick = openSearch;
+  one('#close').onclick = () => finder.close();
+  finder.onclick = e => { if (e.target === finder) finder.close(); };
+  document.addEventListener('keydown', e => {
+    if (e.isComposing || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'Escape') {
+      if (finder.open) { e.preventDefault(); finder.close(); }
+      else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+    } else if (finder.open) {
+      if (e.key === 'Enter' && e.target === query) results.querySelector('a')?.click();
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const options = [query,...many('.result')];
+        options[(options.indexOf(e.target)+(e.key === 'ArrowDown'?1:-1)+options.length)%options.length].focus();
+      }
+    } else if (e.key === '/' && !e.target.matches('input,textarea,[contenteditable]')) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+})();
+</script>
+  <script>(() => {
+  const sky = document.querySelector('#horizon');
+  const toggle = document.querySelector('#motion');
+  const base = document.createElement('canvas');
+  const pen = base.getContext('2d');
+  const ctx = sky.getContext('2d');
+  if (!ctx || !pen) return;
+
+  const {sin,cos,PI,abs,max,min,pow,exp} = Math;
+  const tau = PI*2;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let w,h,dpr,cx,cy,r,sea,light,small,stars,flashes,seed,frame,visible=false;
+  let active = !reduced.matches;
+  try { if (!reduced.matches) active = localStorage.getItem('wh1-waves') !== 'off'; } catch {}
+
+  // Decorative text only. The strings below never go to a shell.
+  const terminal = document.querySelector('#terminal');
+  const input = document.querySelector('#command');
+  const output = document.querySelector('#answer');
+  const commands = [
+    ['cat /flag', 'flag{sunset}'],
+    ['ls ~/lab', 'ctf/  dfir/  ai/'],
+    ['whoami', 'wh1pl@sh'],
+    ['file sea.png', 'PNG image data'],
+    ['git status -sb', '## main'],
+    ['date +%T', () => new Date().toTimeString().slice(0,8)],
+    ['msfconsole', 'msf6 >'],
+    ['echo -n AI | xxd -p', '4149'],
+    ['pwd', '/home/wh1pl@sh'],
+    ['env', 'LANG=zh_CN.UTF-8'],
+    ['echo $SHELL', '/bin/zsh'],
+    ['cat sunset.txt', 'Star walking.']
+  ];
+  let index=0, timer, typing=false;
+  function showCommand() {
+    const [text,result]=commands[index];
+    input.textContent=text;
+    output.textContent=typeof result==='function'?result():result;
+  }
+  function cycle() {
+    const text=commands[index][0];
+    const n=input.textContent.length;
+    if (typing && n===text.length) {
+      typing=false;
+      showCommand();
+      timer=setTimeout(cycle,2550);
+    } else if (typing) {
+      input.textContent=text.slice(0,n+1);
+      timer=setTimeout(cycle,n+1===text.length?180:58+random()*35);
+    } else if (n) {
+      output.textContent='';
+      input.textContent=text.slice(0,n-1);
+      timer=setTimeout(cycle,31);
+    } else {
+      index=(index+1)%commands.length;
+      typing=true;
+      timer=setTimeout(cycle,160);
+    }
+  }
+  function syncTerminal() {
+    clearTimeout(timer);
+    typing=false;
+    showCommand();
+    if (visible && active && !document.hidden) timer=setTimeout(cycle,2550);
+  }
+  terminal.onclick = () => {
+    index=(index+1)%commands.length;
+    syncTerminal();
+  };
+
+  function random() {
+    seed = Math.imul(1664525,seed)+1013904223 >>> 0;
+    return seed/4294967296;
+  }
+  function stops(gradient, colors) {
+    for (const [t,color] of colors) gradient.addColorStop(t,color);
+    return gradient;
+  }
+  const wash = (top,bottom,colors) => stops(pen.createLinearGradient(0,top,0,bottom),colors);
+  function dot(x,y,size,color) {
+    pen.fillStyle = color;
+    pen.beginPath();
+    pen.arc(x,y,size,0,tau);
+    pen.fill();
+  }
+  function glow(x,y,rx,ry,colors) {
+    pen.save();
+    pen.translate(x,y);
+    pen.scale(rx,ry);
+    pen.fillStyle = stops(pen.createRadialGradient(0,0,0,0,0,1),colors);
+    pen.fillRect(-1,-1,2,2);
+    pen.restore();
+  }
+  function atmosphere() {
+    pen.fillStyle = wash(0,sea,light ?
+      [[0,'#dcf3fc'],[.71,'#a9def8'],[.91,'#ffdcce'],[1,'#ffcaad']] :
+      [[0,'#050e1f'],[.42,'#0a203b'],[.72,'#144261'],[.91,'#37617b'],[1,'#e08e84']]);
+    pen.fillRect(0,0,w,sea+1);
+    glow(cx,sea,6*r,3.5*r,[[0,'#ffc48e'],[.28,light?'#ffd4bc':'#fc8e7996'],[.65,'#a057940e'],[1,'#f8648e00']]);
+    glow(cx,cy,2.2*r,2.2*r,[[0,'#ffe6b8'],[.37,'#ffaf7d90'],[.62,'#fe7a6c33'],[1,'#ff697300']]);
+    stars = [];
+    for (let i=0;i<w*sea/975;i++) {
+      const x=random()*w, y=random()*sea, size=.3+random()**5*1.15;
+      if (y>sea-.62*r || (x-cx)**2+(y-cy)**2<r*r*1.3) continue;
+      const color = light?'#167d9f':random()>.6?'#82f8ff':'#fbfaff';
+      pen.globalAlpha = (.17+.75*random())*(light?.4:1);
+      dot(x,y,size,color);
+      if (size>1) {
+        if (random()>.56) {
+          pen.fillRect(x-3.2,y-.4,6.4,.8);
+          pen.fillRect(x-.4,y-3.2,.8,6.4);
+        }
+        stars.push({x,y,size,phase:random()*tau});
+      }
+    }
+    pen.globalAlpha=1;
+    // A set of fine instrument marks around the solar disc.
+    pen.save();
+    pen.translate(cx,cy);
+    pen.strokeStyle = light?'#22799450':'#c8faff4d';
+    for (const [radius,dash,start,end] of [[1.32,[],.92,2.09],[1.68,[1.2,5.5],1.08,2.04],[2.29,[],1.02,1.95]]) {
+      pen.lineWidth=.65;
+      pen.setLineDash(dash);
+      pen.beginPath();
+      pen.arc(0,0,r*radius,start*PI,end*PI);
+      pen.stroke();
+    }
+    pen.setLineDash([]);
+    for (let angle=0;angle<=180;angle+=2) {
+      const a=angle*PI/180;
+      const d=r*1.68, len=angle%10===0?7:2;
+      pen.beginPath();
+      pen.moveTo(-cos(a)*d,-sin(a)*d);
+      pen.lineTo(-cos(a)*(d+len),-sin(a)*(d+len));
+      pen.stroke();
+    }
+    for (const [radius,angle] of [[1.32,1.238],[2.29,1.15],[1.68,1.698],[2.29,1.865]]) {
+      const x=cos(PI*angle)*r*radius,y=sin(PI*angle)*r*radius;
+      dot(x,y,2,light?'#167e82':'#8ffff0');
+      pen.beginPath();
+      pen.arc(x,y,5,0,tau); pen.stroke();
+    }
+    pen.restore();
+    pen.save();
+    pen.beginPath(); pen.arc(cx,cy,r,0,tau); pen.clip();
+    pen.fillStyle=wash(cy-r,cy+r,light?
+      [[0,'#fff9cc'],[.5,'#ffb064'],[1,'#f76653']]:
+      [[0,'#fff8c1'],[.28,'#ffce84'],[.57,'#ff9066'],[1,'#ff4b72']]);
+    const start=cy-.23*r;
+    pen.fillRect(cx-r-1,cy-r-1,2*r+2,.77*r+1);
+    for (let j=0;j<14;j++) {
+      const step = r*.095;
+      pen.fillRect(cx-r-1,start+step*j+.9+j*.26,2*r+2,max(.45,step-1.05-j*.33));
+    }
+    pen.restore();
+    for (let i=0;i<105;i++) {
+      const sign = random()<.5?-1:1;
+      const x = cx+sign*r*(.68+random()*4), y=sea-(random()**1.7*1.6+.06)*r;
+      const length = sign*r*(.03+random()**3*1.2);
+      pen.fillStyle=(i%4===0?'#ffbaa5':'#ffe9cb')+(i%2?'35':'1f');
+      pen.fillRect(x,y,length,.45+random()*1.3);
+    }
+  }
+  function mountains() {
+    // Each shore narrows toward the sun. Successive layers obscure the previous ones.
+    for(let layer=0;layer<4;layer++) {
+      const shoreline = new Path2D();
+      shoreline.moveTo(-1,sea+2);
+      const ink = light?['#efa89c','#b68fa1','#7189a7','#487c98']:['#8d5468','#523e5b','#22304b','#0a2137'];
+      let drift=0;
+      for(let x=-1;x<=w+2;x+=1.8) {
+        const u=(x-cx)/r;
+        const f=u+5.9*layer;
+        drift=drift*.83+(random()-.5)*.042;
+        const taper = small || u>0 ? 1 : min(1,max(0,(u+3.55)*.9));
+        const scale = taper*min(1.35,max(0,(abs(u)-.34-layer*.34)*.63));
+        const height=(.47+.14*sin(3*f)+.13*cos(4.4*f)+.1*sin(8*f)+.065*cos(16*f)+.035*cos(37*f)+drift)*scale;
+        shoreline.lineTo(x,sea+1-height*r);
+      }
+      shoreline.lineTo(w+2,sea+2);
+      pen.fillStyle=ink[layer];
+      pen.fill(shoreline);
+    }
+  }
+  function water() {
+    pen.fillStyle=wash(sea,h,light?
+      [[0,'#f6c0ab'],[.15,'#86c4dc'],[.52,'#61a7c7'],[1,'#b4d9ea']]:
+      [[0,'#cd6872'],[.05,'#523954'],[.17,'#14374a'],[.46,'#06263c'],[1,'#040f20']]);
+    pen.fillRect(0,sea,w,h-sea);
+    glow(cx,sea+.05*r,r*2.5,r*1.3,[[0,'#ffca83ed'],[.25,'#ff835c99'],[.6,'#ff47662e'],[1,'#ff436000']]);
+    for(let i=0;i<w*4;i++) {
+      const t=pow(random(),1.6), x=random()*w;
+      pen.fillStyle=light?i%2?'#ffffff50':'#1874a331':i%3?'#52cfe938':'#020b2090';
+      pen.fillRect(x,sea+t*(h-sea),(.03+random()**3*.49)*r*(.2+t),.3+random()*.85);
+    }
+    flashes = [];
+    for(let i=0;i<1550;i++) {
+      const t=random()**2;
+      const y=sea+t*(h-sea);
+      const z=(random()+random()+random()-1.5)*(.73+t*1.17);
+      const x=cx+r*(z+sin(36*t)*.057+sin(81*t)*.037);
+      const length = r*(.012+random()**2*.28)*(.46+t*1.6);
+      const bright = exp(-abs(z)*2.2-2*t);
+      const alpha = (random()*.77+.28)*bright;
+      const thick=.45+random()*(.88+t*.83);
+      pen.globalAlpha=min(1,alpha*1.55);
+      pen.fillStyle=bright>.5?'#fff2af':i%3?'#ff9054':'#ff5475';
+      pen.fillRect(x-length*.5,y,length,thick);
+      if(i%5===1) flashes.push({x,y,length,alpha,phase:random()*tau});
+    }
+    pen.globalAlpha=1;
+  }
+  // Perspective contour lines rise into two banks on either side of the reflection.
+  function contours() {
+    for (const side of [-1,1]) {
+      const span = side < 0 ? cx : w-cx;
+      const step = small ? 4 : 5;
+      const rows = 83;
+      let prev;
+      for (let k=0;k<=rows;k++) {
+        const u=k/rows, depth = u*u*.9+u*.1;
+        const ridge = new Path2D(), mesh = new Path2D(), pts=[];
+        const from = r*(.48+1.65*depth+.10*sin(u*15+side));
+        const amp = side>0 ? .75 : .58;
+        const reach = (small?2.35:side>0?3.3:4.7)*r;
+        const center = side>0 ? 3.45:2.97;
+        const shade = .27+.37*(1+cos(3.2+u*16))*.5+.2*u;
+        for (let i=0;i*step<=span+step;i++) {
+          const d=from+i*step, a=(d-from)/reach;
+          const v=d/r, x=cx+side*d;
+          const envelope=min(1,a*2.2);
+          const crest = 1.06*exp(-(((v-center-.43*sin(5*u)+.8*u)/.93)**2));
+          const ripple = .31*sin(2.34*v-4.8*u+side)+.13*sin(4.9*v+8*u)+.16*cos(v*3.8-9*u+side)+.32;
+          const edge = small || side>0 ? 1 : .44+.56*min(1,max(0,(x/w-.36)*6));
+          const bank = amp*(.29+ripple+crest)*envelope*edge;
+          const y=sea+r*(.07+depth*3.48-bank*(.73+.37*sin(u*6+.12)));
+          pts.push([x,y]);
+          ridge.lineTo(x,y);
+          if(prev && i%2===0) {
+            mesh.moveTo(...prev[i]); mesh.lineTo(x,y);
+          }
+        }
+        const land=new Path2D(ridge);
+        land.lineTo(pts.at(-1)[0],h+3);
+        land.lineTo(pts[0][0],h+3);
+        const gradient=() => pen.createLinearGradient(cx+side*from,0,cx+side*(from+reach),0);
+        const coast=light?'#96cfe8':'#041326';
+        pen.fillStyle=stops(gradient(),[[0,coast+'00'],[.093,coast+'02'],[.26,coast+'18'],[.46,coast+'88'],[1,coast+'98']]);
+        pen.fill(land);
+        const fade=(color) => stops(gradient(),[[0,color+'00'],[.13,color+'70'],[.47,color+'ff'],[1,color+'92']]);
+        pen.globalAlpha=shade;
+        pen.strokeStyle=fade(light?'#097da4':k%5===0?'#64ffe6':'#13c9e7');
+        pen.lineWidth=k%5===0?1:.65;
+        pen.stroke(ridge);
+        pen.globalAlpha=.2;
+        pen.lineWidth=.6;
+        pen.stroke(mesh);
+        pen.globalAlpha=1;
+        for (let j=0;j<pts.length;j++) {
+          const [x,y]=pts[j];
+          if (y>h || j*step<random()*reach*.22 || random()>.68) continue;
+          const s=random();
+          dot(x,y,.32+s**5*1.02,light?'#12799695':s>.75?'#6ffff2':'#26cde6a8');
+        }
+        prev=pts;
+      }
+    }
+  }
+  function masks() {
+    const baseColor=light?'#f9fcfe':'#070e18';
+    pen.fillStyle=small ?
+      wash(0,h,[[0,baseColor+'f7'],[.35,baseColor+'e6'],[.50,baseColor+'00']]) :
+      stops(pen.createLinearGradient(cx-r*.97,0,w<980?w*.178:w*.096,h*.30),[
+        [0,baseColor+'00'],[.24,baseColor+'28'],[.45,baseColor+'b8'],[.69,baseColor+'f1'],[1,baseColor+'ff']]);
+    pen.fillRect(0,0,w,h);
+    pen.fillStyle=wash(0,h,[[0,baseColor+'35'],[.23,baseColor+'00'],[.8,baseColor+'00'],[1,baseColor+(light?'cd':'bb')]]);
+    pen.fillRect(0,0,w,h);
+  }
+  function compose() {
+    if (!sky.clientWidth) return;
+    w=sky.clientWidth; h=sky.clientHeight;
+    dpr=min(2,devicePixelRatio,3400/w);
+    sky.width=base.width=Math.round(w*dpr);
+    sky.height=base.height=Math.round(h*dpr);
+    pen.setTransform(dpr,0,0,dpr,0,0);
+    small=w<=760;
+    light=document.documentElement.dataset.theme==='light';
+    cx=small?w*.556:w/2+min(w*.22,327);
+    r=small?min(w*.166,h*.13):min(w*.09,h*.173);
+    sea=h*(small?.761:.608);
+    cy=sea-r*1.045;
+    seed=615;
+    atmosphere();
+    mountains();
+    water();
+    contours();
+    masks();
+    draw(0);
+  }
+  function draw(t) {
+    ctx.resetTransform();
+    ctx.globalAlpha=1;
+    ctx.drawImage(base,0,0);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle=light?'#417587':'#ebffff';
+    for(const star of stars) {
+      const {x,y,size,phase}=star;
+      if (small?y<h*.45:x<w*.48) continue;
+      ctx.globalAlpha=(.5+.5*sin(t*1.4+phase))*(light?.3:.88);
+      ctx.fillRect(x-size/2,y-size/2,size,size);
+    }
+    ctx.fillStyle=light?'#fffff6':'#ffebb0';
+    for(const glint of flashes) {
+      const {x,y,length,alpha,phase}=glint;
+      const offset=sin(phase+t*2);
+      const width=length*(1+offset*.75);
+      ctx.globalAlpha=alpha*(.64+.34*sin(t*2.6+phase));
+      ctx.fillRect(x-width*.5+offset*6,y,width,1.2);
+    }
+  }
+  let last = 0;
+  function animate(time) {
+    if (time-last>=65) {
+      draw(time/1000);
+      last=time;
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    toggle.classList.toggle('stopped',!active);
+    syncTerminal();
+    toggle.title=active?'暂停动画':'播放动画';
+    toggle.setAttribute('aria-label',toggle.title);
+    if (visible && active && !document.hidden) frame=requestAnimationFrame(animate);
+  }
+  toggle.onclick = () => {
+    active=!active;
+    try { localStorage.setItem('wh1-waves',active?'on':'off'); } catch {}
+    sync();
+  };
+  reduced.addEventListener('change',e=>{ active=!e.matches; sync(); });
+  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('palettechange',compose);
+  new ResizeObserver(compose).observe(sky);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(sky);
+  toggle.hidden=false;
+  sync();
+})();
+</script>
+</body>
+</html>
