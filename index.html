@@ -40,7 +40,8 @@ a,button { touch-action:manipulation; transition:color .17s,background-color .17
 button:hover { color:var(--accent); background:var(--hover) }
 a:hover { color:var(--accent) }
 :focus-visible { outline:2px solid var(--accent); outline-offset:4px }
-[hidden],#menu,.moon,[data-theme=light] .sun,.play,.stopped .pause { display:none }
+[hidden] { display:none!important }
+#menu,.moon,[data-theme=light] .sun,.play,.stopped .pause { display:none }
 [data-theme=light] .moon,.stopped .play { display:block }
 .icon,.focus svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
 .wrap { width:min(84%,1152px); margin-inline:auto }
@@ -64,7 +65,7 @@ main:focus,.profile:focus,.latest:focus { outline:none }
 .view,.profile,.latest,main { scroll-margin-top:var(--bar) }
 .hero { position:relative; isolation:isolate; background:linear-gradient(115deg,var(--bg),var(--surface)); border-bottom:1px solid var(--rule) }
 #horizon { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; z-index:-1 }
-.hero-inner { position:relative; min-height:clamp(480px,39vw,612px); display:flex; align-items:center }
+.hero-inner { position:relative; min-height:clamp(438px,35.5vw,558px); display:flex; align-items:center }
 .intro { padding-block:55px 60px }
 #terminal { display:flex; align-items:center; width:fit-content; height:25px; color:var(--accent); font:500 17px/1.4 var(--mono); white-space:pre; text-align:left; gap:10px }
 #terminal:hover { background:none }
@@ -84,31 +85,55 @@ h1 { letter-spacing:-.035em; line-height:1.15 }
 .profile-link { background:var(--button); color:var(--ink) }
 .profile-link:hover { color:var(--ink); filter:brightness(1.09) }
 .profile-link svg { transition:transform .2s; width:18px }
-.profile-link:hover svg { transform:translateY(2px) }
+.profile-link:hover svg,.more:hover svg { transform:translateX(3px) }
 .git { border:1px solid var(--stroke); background:var(--glass); backdrop-filter:blur(5px) }
 .git:hover,#motion:hover { border-color:var(--accent) }
 .external { width:15px; height:15px }
 #motion { position:absolute; right:0; bottom:24px; height:34px; width:34px; border:1px solid var(--stroke); background:var(--glass); color:var(--copy); border-radius:50% }
 #motion svg { width:17px; height:17px; stroke-width:2.4 }
 #motion:hover { color:var(--accent) }
-.profile { display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(64px,10vw,145px); align-items:center; padding-block:clamp(52px,4.9vw,79px) }
-.bio h2 { font-size:28px; letter-spacing:-.02em; display:flex; align-items:center; line-height:1.35; gap:13px; margin-bottom:22px }
+#about { padding-top:clamp(64px,9vh,120px) }
+.tide { width:100%; height:clamp(112px,17vh,206px); display:block; color:var(--accent); margin-block:clamp(48px,9vh,144px) 38px; opacity:.76 }
+.profile { display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(64px,10vw,145px); align-items:center }
+.bio h1 { font-size:36px; letter-spacing:-.02em; display:flex; align-items:center; line-height:1.35; gap:13px; margin-bottom:22px }
 .slash { color:var(--accent); font:600 .84em/1 var(--mono); letter-spacing:-.1em }
-.bio p { color:var(--copy); line-height:1.98; font-size:16px; text-wrap:balance }
+.bio p { color:var(--copy); line-height:1.98; font-size:17px; text-wrap:pretty }
 .bio p+p { margin-top:9px }
-.profile:target h2 { color:var(--accent) }
+.about-links,.about-links a,.latest-heading,.more,.post-info { display:flex; align-items:center }
+.about-links { gap:26px; margin-top:24px }
+.about-links a { gap:7px; color:var(--accent); font:15px/2 var(--mono) }
+.about-links a:hover { color:var(--fg) }
+.about-links svg { width:16px; height:16px }
 .focus { list-style:none; padding:0 }
 .focus li { display:flex; align-items:center; gap:18px; padding-block:19px }
 .focus li+li { border-top:1px solid var(--rule) }
 .focus svg { width:29px; height:29px; color:var(--accent); stroke-width:1.65 }
-.focus h3 { font-size:16px; white-space:nowrap; font-weight:550 }
-.focus span { margin-left:auto; font:14px/1.5 var(--mono); color:var(--muted) }
+.focus .topic { font-size:16px; white-space:nowrap; font-weight:550 }
+.focus [lang] { margin-left:auto; font:14px/1.5 var(--mono); color:var(--muted) }
 footer { margin-top:auto }
 .foot { justify-content:space-between; padding-block:25px; border-top:1px solid var(--rule); color:var(--muted); font:13px/1.5 var(--mono) }
 .foot div { gap:24px }
 .foot a { gap:6px; height:36px }
-.sub,.latest { max-width:890px; padding-block:70px }
-.latest { border-top:1px solid var(--rule) }
+.sub { max-width:890px; padding-block:70px }
+.latest { padding-block:clamp(38px,3.7vw,58px) 55px }
+.latest-heading { justify-content:space-between; gap:12px; margin-bottom:31px }
+.latest-heading h2 { font-size:27px; letter-spacing:-.02em; line-height:1.4 }
+.more { gap:9px; color:var(--copy); font-size:15px; padding:6px 0 }
+.more svg { width:18px; height:18px; transition:transform .2s; color:var(--accent) }
+.recent-list { display:grid; gap:clamp(24px,3.25vw,52px) }
+.recent { position:relative; min-width:0; padding-block:20px 9px; border-top:1px solid var(--rule); overflow-wrap:anywhere }
+.recent:has(a:hover),.recent:focus-within { border-color:var(--accent) }
+.recent:only-child { grid-column:1/-1 }
+.recent h3 { font-size:clamp(20px,1.54vw,24px); line-height:1.45; margin:12px 0 9px; letter-spacing:-.018em }
+.recent a::after { content:""; position:absolute; inset:0 }
+.recent p { color:var(--copy); line-height:1.85; font-size:15px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+.post-info { gap:14px; font-size:13px; color:var(--accent) }
+.post-info time { color:var(--muted); font:13px/1.45 var(--mono) }
+.latest .empty { padding:16px 0 8px; display:flex; flex-direction:column; align-items:center; gap:10px }
+.latest .empty svg { color:var(--accent); opacity:.78; width:112px; height:auto }
+.latest .empty p { margin:0; font-size:15px }
+.archive-link,.entry,.result,.tags { overflow-wrap:anywhere }
+.archive-link time { flex-shrink:0 }
 .sub h1 { font-size:36px; margin-bottom:40px }
 .sub h2 { margin-block:35px 10px; color:var(--muted); font:19px/1.5 var(--mono) }
 .archive-link,.entry { display:flex; gap:25px; border-bottom:1px solid var(--rule); padding-block:18px }
@@ -138,11 +163,15 @@ input::placeholder { color:var(--muted) }
 .result small,.results p { color:var(--muted) }
 .result small { white-space:nowrap }
 .results p { text-align:center; padding:32px 0 }
+@media(min-width:761px) {
+  .recent-list { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .recent-list:has(> :nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
 @media(max-width:1000px) {
   .wrap { width:88% }
   .tools { margin-left:24px; gap:7px }
   .profile { gap:50px; grid-template-columns:1.15fr 1fr }
-  .focus span { font-size:12px }
+  .focus [lang] { font-size:12px }
   .focus li { gap:12px }
   .hero-inner { min-height:444px }
 }
@@ -166,14 +195,24 @@ input::placeholder { color:var(--muted) }
   .links { margin-top:24px; gap:12px }
   .links a { height:44px; padding-inline:18px; gap:8px }
   #motion { bottom:18px }
-  .profile { grid-template-columns:1fr; gap:20px; padding-block:44px 36px }
-  .bio h2 { font-size:24px; margin-bottom:17px }
+  #about { padding-top:46px }
+  .profile { grid-template-columns:1fr; gap:24px }
+  .tide { margin-block:32px 28px; height:88px }
+  .bio h1 { font-size:30px; margin-bottom:17px }
   .bio p { font-size:15.5px; line-height:1.9 }
   .focus li { gap:15px; padding-block:17px }
-  .focus span { font-size:13px }
+  .focus [lang] { font-size:13px }
   .foot { padding-block:18px; font-size:12px }
   .foot div { gap:16px }
-  .sub,.latest { padding-block:42px }
+  .sub { padding-block:42px }
+  .latest { padding-block:34px 40px }
+  .latest-heading { margin-bottom:18px }
+  .latest-heading h2 { font-size:23px }
+  .more { font-size:14px; gap:6px }
+  .recent-list { grid-template-columns:1fr; gap:16px }
+  .recent { padding-top:17px }
+  .recent h3 { margin:8px 0 6px }
+  .latest .empty { padding-block:4px; gap:6px }
   .sub h1 { font-size:30px }
   .entry { flex-direction:column; gap:6px }
   .byline { flex-direction:row; gap:12px }
@@ -186,8 +225,8 @@ input::placeholder { color:var(--muted) }
   #my-name { font-size:14.2vw }
   .intro p { letter-spacing:.01em }
   .links a { padding-inline:13px; font-size:14px }
-  .focus h3 { font-size:14px }
-  .focus span { font-size:11px }
+  .focus .topic { font-size:14px }
+  .focus [lang] { font-size:11px }
   .focus li { gap:10px }
   .foot div { gap:12px }
 }
@@ -239,7 +278,7 @@ input::placeholder { color:var(--muted) }
             <h1 id="my-name">wh1pl@sh<span aria-hidden="true" class="cursor"></span></h1>
             <p>研究网络安全，记录技术与日常。</p>
             <div class="links">
-              <a href="#about" class="profile-link">关于我<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+              <a href="#about" class="profile-link">关于我<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
               <a class="git" href="https://github.com/Wh1-plash" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.15v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
           </svg>GitHub<svg viewBox="0 0 24 24" aria-hidden="true" class="icon external"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
@@ -250,34 +289,11 @@ input::placeholder { color:var(--muted) }
           </button>
         </div>
       </section>
-      <section class="wrap profile" id="about" aria-labelledby="aboutTitle" tabindex="-1">
-        <div class="bio">
-          <h2 id="aboutTitle"><span class="slash" aria-hidden="true">//</span> 关于我</h2>
-          <p>你好，我是wh1pl@sh，喜欢研究网络安全、电子数据取证、AI，还有些乱七八槽的东西，喜欢去海边看日落。</p>
-          <p>这里放我的技术笔记，也写偶尔想起的故事。</p>
+      <section id="writing" class="wrap latest" tabindex="-1" aria-labelledby="latestTitle">
+        <div class="latest-heading">
+          <h2 id="latestTitle"><span class="slash" aria-hidden="true">//</span> 最新文章</h2>
+          <a class="more" href="#archive">全部文章<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <ul class="focus" aria-label="关注方向">
-          <li>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m10 12 4 4-4 4m6 0h6"/></svg>
-            <h3>网络安全</h3><span lang="en">Network Security</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14C5 4 17-.1 24 6m3 5c2 6-1 13-3 16M4 22q1-2 1-4m3 7q2-4 1-10a7 7 0 0 1 14-.5q.4 8-3 14M11 28q3-6 2-13c-.3-4 6-5 6 0q.4 5-1 8m-1 3-1 3m0-13v3"/></svg>
-            <h3>电子数据取证</h3><span lang="en">Digital Forensics</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><g><path d="m14 5-8 5v12l8 5m4 0 8-5V10l-8-5m-2 2v6M8 12l5 3m6 2 5 3m0-8-5 3m-6 2-5 3m8-1v6"/><circle cx="6" cy="11" r="2.2"/><circle cx="6" cy="21" r="2.2"/><circle cx="16" cy="5" r="2.2"/><circle cx="16" cy="16" r="3.2"/><circle cx="26" cy="11" r="2.2"/><circle cx="26" cy="21" r="2.2"/><circle cx="16" cy="27" r="2.2"/></g></svg>
-            <h3>AI 安全</h3><span lang="en">AI Security</span>
-          </li>
-        </ul>
-      </section>
-      <section id="writing" class="wrap latest" tabindex="-1" aria-label="文章" hidden>
-        <div class="sections" role="group" aria-label="文章栏目">
-          <a href="#latest" data-kind="home" aria-current="page">最新文章</a>
-          <a href="#tech" data-kind="tech">技术笔记</a>
-          <a href="#essays" data-kind="essays">个人随笔</a>
-        </div>
-
         <div class="empty">
   <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
     <g stroke="currentColor" stroke-linejoin="round">
@@ -288,13 +304,57 @@ input::placeholder { color:var(--muted) }
     </g>
   </svg>
   <p>暂无文章</p>
-  <a href="#home">← 返回首页</a>
 </div>
 
       </section>
     </div>
+    <section class="view" id="about" aria-labelledby="aboutTitle" hidden>
+      <div class="wrap profile">
+        <div class="bio">
+          <h1 id="aboutTitle"><span class="slash" aria-hidden="true">//</span> 关于我</h1>
+          <p>你好，我是wh1pl@sh，喜欢研究网络安全、电子数据取证、AI，还有些乱七八槽的东西，喜欢去海边看日落。</p>
+          <p>这里放我的技术笔记，也写偶尔想起的故事。</p>
+          <div class="about-links">
+            <a href="https://github.com/Wh1-plash" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a href="feed.xml">订阅 RSS <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1.6"/><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/></svg></a>
+          </div>
+        </div>
+        <ul class="focus" aria-label="关注方向">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v8q0 9-11 14Q5 24 5 15V7Z"/><path d="m10 12 4 4-4 4m6 0h6"/></svg>
+            <span class="topic">网络安全</span><span lang="en">Network Security</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14C5 4 17-.1 24 6m3 5c2 6-1 13-3 16M4 22q1-2 1-4m3 7q2-4 1-10a7 7 0 0 1 14-.5q.4 8-3 14M11 28q3-6 2-13c-.3-4 6-5 6 0q.4 5-1 8m-1 3-1 3m0-13v3"/></svg>
+            <span class="topic">电子数据取证</span><span lang="en">Digital Forensics</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><g><path d="m14 5-8 5v12l8 5m4 0 8-5V10l-8-5m-2 2v6M8 12l5 3m6 2 5 3m0-8-5 3m-6 2-5 3m8-1v6"/><circle cx="6" cy="11" r="2.2"/><circle cx="6" cy="21" r="2.2"/><circle cx="16" cy="5" r="2.2"/><circle cx="16" cy="16" r="3.2"/><circle cx="26" cy="11" r="2.2"/><circle cx="26" cy="21" r="2.2"/><circle cx="16" cy="27" r="2.2"/></g></svg>
+            <span class="topic">AI 安全</span><span lang="en">AI Security</span>
+          </li>
+        </ul>
+      </div>
+      <svg class="tide" viewBox="0 0 1200 164" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waterline">
+            <stop stop-color="currentColor" stop-opacity=".06"/>
+            <stop offset=".32" stop-color="currentColor" stop-opacity=".64"/>
+            <stop offset=".65" stop-color="currentColor" stop-opacity=".18"/>
+            <stop offset=".84" stop-color="currentColor" stop-opacity=".52"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".06"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#waterline)" stroke-width=".8"></g>
+      </svg>
+    </section>
     <section id="archive" class="wrap view sub" hidden>
       <h1><span class="slash" aria-hidden="true">//</span> 文章归档</h1>
+      <div class="sections" role="group" aria-label="文章栏目">
+        <a href="#archive" data-kind="archive" aria-current="page">全部</a>
+        <a href="#tech" data-kind="tech">技术笔记</a>
+        <a href="#essays" data-kind="essays">个人随笔</a>
+      </div>
+
       <div class="empty">
   <svg viewBox="0 0 136 74" width="134" height="72" fill="none" aria-hidden="true">
     <g stroke="currentColor" stroke-linejoin="round">
@@ -382,26 +442,33 @@ input::placeholder { color:var(--muted) }
     document.dispatchEvent(new Event('palettechange'));
   };
 
+  const tide = one('.tide g');
+  for (let i=0;i<24;i++) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d',`M0 ${90+i*2} C180 ${-150+i*9} 295 ${270-i*6} 510 ${104-i*2}
+      S800 ${14+i*7} 940 ${68+i*2} S1140 ${30+i*7} 1200 ${75+i*2}`);
+    tide.append(line);
+  }
   const labels = {home:'首页',about:'关于我',archive:'文章归档',tags:'标签',tech:'技术笔记',essays:'个人随笔'};
   function render(animate=false) {
     const hash = location.hash.slice(1);
     const route = hash.split('/')[0];
     const page = Object.hasOwn(labels,route) ? route : 'home';
-    const view = ['archive','tags'].includes(page) ? page : 'home';
-    const category = ['tech','essays'].includes(page);
-    const kind = category ? page : 'home';
-    const writing = one('#writing');
+    const category = page==='tech' || page==='essays';
+    const view = category ? 'archive' : page;
     document.title = page === 'home' ? title : labels[page]+' · '+title;
     for (const el of many('.view')) el.hidden = el.id !== view;
-    many('[data-view]').forEach(el => current(el,el.dataset.view === (category ? 'home' : page)));
-    many('[data-kind]').forEach(el => current(el,el.dataset.kind === kind));
-    writing.hidden = !category && !posts.length;
-    let count = 0;
-    many('#writing .entry').forEach(el => {
-      el.hidden = category && !el.classList.contains(kind);
-      if (!el.hidden) count++;
-    });
-    one('#writing .empty').hidden = !!count;
+    many('[data-view]').forEach(el => current(el,el.dataset.view === view));
+    if (view === 'archive') {
+      many('[data-kind]').forEach(el => current(el,el.dataset.kind === page));
+      let count = 0;
+      for (const el of many('.archive-link')) {
+        el.hidden = category && el.dataset.section !== page;
+        if (!el.hidden) count++;
+      }
+      for (const group of many('.archive-year')) group.hidden = !group.querySelector('a:not([hidden])');
+      one('#archive .empty').hidden = count > 0;
+    }
     if (view === 'tags') {
       let tag = '';
       try { tag = decodeURIComponent(hash.slice(5)); } catch {}
@@ -409,7 +476,7 @@ input::placeholder { color:var(--muted) }
       many('[data-tag]').forEach(el => current(el,el.dataset.tag === tag));
       many('#filtered .entry').forEach((el,i) => { el.hidden = !!tag && !posts[i].tags.includes(tag); });
     }
-    const target = page === 'about' ? one('#about') : category || page === 'home' && hash === 'latest' && posts.length ? writing : one('main');
+    const target = hash === 'latest' || hash === 'writing' ? one('#writing') : one('main');
     const behavior = motion.matches || !animate || view !== 'home' ? 'instant' : 'smooth';
     if (target === one('main')) window.scrollTo({top:0,behavior});
     else target.scrollIntoView({block:'start',behavior});
@@ -430,7 +497,10 @@ input::placeholder { color:var(--muted) }
   const indexed = [
     {title:'关于我',url:'#about',section:'Wh1-plash',text:one('.profile').textContent+' whoami AI安全 网络攻防 电子取证'},
     ...posts.map(p => ({...p,text:p.summary+' '+p.tags.join(' ')})),
-    {title:'文章归档',url:'#archive',section:'栏目',text:'技术笔记 个人随笔'},
+    {title:'最新文章',url:'#latest',section:'首页',text:'最近文章'},
+    {title:'文章归档',url:'#archive',section:'栏目',text:'全部文章'},
+    {title:'技术笔记',url:'#tech',section:'栏目',text:''},
+    {title:'个人随笔',url:'#essays',section:'栏目',text:''},
     {title:'标签',url:'#tags',section:'栏目',text:''}
   ];
   function search() {
